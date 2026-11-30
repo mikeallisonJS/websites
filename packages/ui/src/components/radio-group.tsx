@@ -22,14 +22,12 @@ function RadioGroup({
   return (
     <RadioGroupPrimitive.RadioGroup<string>
       className={cn('grid gap-3', className)}
-      // ui-sdk passes null for "nothing checked", as after a reset; Radix used ''.
       onValueChange={(next) => onValueChange?.(next ?? '')}
       {...props}
     />
   )
 }
 
-// Radios in a disabled group get data-disabled but not the native attribute.
 function RadioGroupItem({
   className,
   ...props

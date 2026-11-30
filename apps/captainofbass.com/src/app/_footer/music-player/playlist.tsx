@@ -34,7 +34,6 @@ export default function Playlist({
                 className="cursor-pointer py-1"
               >
                 <div className="flex flex-row gap-2 align-middle">
-                  {/*render now playing icon or empty box matching icon size */}
                   {currentTrack?.ID === track.ID ? (
                     <FontAwesomeIcon
                       icon={faPlay}

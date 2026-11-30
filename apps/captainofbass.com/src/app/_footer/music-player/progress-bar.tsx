@@ -3,7 +3,6 @@ import { cn } from '@mikeallisonjs/ui/lib/utils'
 import { useEffect, useState } from 'react'
 
 function secondsToString(seconds: number) {
-  // Handle invalid values
   if (isNaN(seconds) || !isFinite(seconds) || seconds < 0) {
     return '0:00'
   }
@@ -29,7 +28,6 @@ export default function ProgressBar({
   const [value, setValue] = useState(currentTime)
   const [isSeeking, setIsSeeking] = useState(false)
 
-  // Ensure we have valid numbers to work with
   const validDuration =
     !isNaN(duration) && isFinite(duration) && duration > 0 ? duration : 100
   const validCurrentTime =
@@ -37,7 +35,6 @@ export default function ProgressBar({
       ? currentTime
       : 0
 
-  // Update local value from props only if we're not actively seeking
   useEffect(() => {
     if (!isSeeking) {
       setValue(validCurrentTime)

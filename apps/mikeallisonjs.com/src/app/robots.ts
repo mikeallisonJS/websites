@@ -2,24 +2,18 @@ import { site } from '@/lib/site'
 
 import type { MetadataRoute } from 'next'
 
-/**
- * Explicitly welcomes the major AI/search crawlers. Default behaviour is
- * allow-all, but listing the AI user-agents documents intent and guards
- * against any upstream default that would block them. Only the API surface is
- * disallowed — everything indexable is open.
- */
 const AI_CRAWLERS = [
-  'GPTBot', // OpenAI training crawler
-  'OAI-SearchBot', // ChatGPT search
-  'ChatGPT-User', // ChatGPT live fetch
-  'ClaudeBot', // Anthropic training crawler
+  'GPTBot',
+  'OAI-SearchBot',
+  'ChatGPT-User',
+  'ClaudeBot',
   'anthropic-ai',
   'Claude-Web',
   'PerplexityBot',
   'Perplexity-User',
-  'Google-Extended', // Gemini / AI Overviews
+  'Google-Extended',
   'Applebot-Extended',
-  'CCBot', // Common Crawl (feeds many models)
+  'CCBot',
   'Amazonbot',
   'Bytespider',
   'Meta-ExternalAgent',

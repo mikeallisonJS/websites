@@ -2,12 +2,6 @@ import { projects } from '@/lib/agent/projects'
 import { formatMonth, getAllJobs, getAllPosts } from '@/lib/content'
 import { absoluteUrl, site } from '@/lib/site'
 
-/**
- * /llms.txt — the emerging convention for giving language models a curated,
- * link-rich map of a site. Generated from the same content as the pages so it
- * never drifts. See https://llmstxt.org. The body is built in a cached
- * function so the route prerenders cleanly under `cacheComponents`.
- */
 async function render(): Promise<string> {
   'use cache'
   const [jobs, posts] = await Promise.all([getAllJobs(), getAllPosts()])

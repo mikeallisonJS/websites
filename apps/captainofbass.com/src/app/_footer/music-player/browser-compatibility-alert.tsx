@@ -24,7 +24,6 @@ export default function BrowserCompatibilityAlert({
   useEffect(() => {
     setMounted(true)
 
-    // Auto-close after 10 seconds
     if (isOpen) {
       const timer = setTimeout(() => {
         onClose()

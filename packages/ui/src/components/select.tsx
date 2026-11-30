@@ -7,8 +7,6 @@ import * as React from 'react'
 import { usePopupContainer } from '@mikeallisonjs/ui/lib/popup-container'
 import { cn } from '@mikeallisonjs/ui/lib/utils'
 
-// The API matches the Radix-based shadcn Select this replaced. Radix uses ''
-// for "nothing selected"; ui-sdk uses null.
 const toSdkValue = (value: string | undefined) =>
   value === undefined ? undefined : value === '' ? null : value
 
@@ -16,9 +14,6 @@ const SelectContext = React.createContext<{
   itemContent: Map<string, React.ReactNode>
 }>({ itemContent: new Map() })
 
-// Radix shows the selected item's own content in the trigger, icons included;
-// ui-sdk shows its text label. Items are found by walking the tree, as ui-sdk
-// does for labels, so items rendered by a component of their own fall back to text.
 function collectItemContent(
   node: React.ReactNode,
   found: Map<string, React.ReactNode>

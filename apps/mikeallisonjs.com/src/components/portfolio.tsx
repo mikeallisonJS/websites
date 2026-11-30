@@ -76,7 +76,6 @@ function StackIcons({ stack }: { stack: string[] }) {
 function ProjectCard({ project }: { project: ProjectData }) {
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-xl border border-[#3d4248] bg-[#1e2226] shadow-md transition-all duration-300 hover:border-[#3daee9]/40 hover:shadow-[0_4px_24px_rgba(0,0,0,0.4)]">
-      {/* Preview image */}
       <div className="relative aspect-[16/10] overflow-hidden">
         <Image
           src={project.image}
@@ -87,7 +86,6 @@ function ProjectCard({ project }: { project: ProjectData }) {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[color:var(--deep-space)] via-[color:var(--deep-space)]/20 to-transparent opacity-90" />
 
-        {/* Hover action buttons */}
         <div className="absolute inset-0 flex items-center justify-center gap-3 bg-[color:var(--deep-space)]/70 opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100">
           {project.websiteUrl && (
             <Link
@@ -114,7 +112,6 @@ function ProjectCard({ project }: { project: ProjectData }) {
         </div>
       </div>
 
-      {/* Card body */}
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="flex items-center justify-between gap-2">
           <h3 className="text-lg font-semibold text-[color:var(--ghost-white)]">

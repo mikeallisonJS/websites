@@ -68,8 +68,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const parsed = p.date ? new Date(`${p.date}T00:00:00Z`) : null
     return {
       url: absoluteUrl(`/blog/${p.slug}`),
-      // Fall back to the build time if the frontmatter date is missing or
-      // malformed, so a bad date can't poison the sitemap.
       lastModified: parsed && !Number.isNaN(parsed.getTime()) ? parsed : now,
       changeFrequency: 'monthly',
       priority: 0.7

@@ -17,8 +17,6 @@ import {
 } from '@mikeallisonjs/ui/lib/lazy-popup'
 import { cn } from '@mikeallisonjs/ui/lib/utils'
 
-// A sheet is a dialog against an edge. It shares Dialog's chunk, which loads
-// with the content, not with the page. See lib/lazy-popup.ts.
 const { preload: loadDialogPopup, Popup: DialogPopup } = createLazyPopup(
   () => import('@mikeallisonjs/ui/components/dialog-popup')
 )
@@ -50,7 +48,6 @@ function SheetContent({
 }: React.ComponentProps<'div'> &
   Pick<DialogContentProps, 'initialFocus' | 'finalFocus' | 'keepMounted'> & {
     side?: 'top' | 'right' | 'bottom' | 'left'
-    // As in Radix: preventDefault() keeps the sheet open.
     onEscapeKeyDown?: (event: KeyboardEvent) => void
   }) {
   const root = useLazyRootContext('SheetContent')

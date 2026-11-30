@@ -6,8 +6,6 @@ import * as React from 'react'
 import { asChildProps } from '@mikeallisonjs/ui/lib/as-child'
 import { cn } from '@mikeallisonjs/ui/lib/utils'
 
-// The API matches the Radix-based shadcn NavigationMenu this replaced. Radix
-// uses '' for "every panel closed"; ui-sdk uses null.
 const toSdkValue = (value: string | undefined) =>
   value === undefined ? undefined : value === '' ? null : value
 

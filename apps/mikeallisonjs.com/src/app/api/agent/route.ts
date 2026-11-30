@@ -5,29 +5,15 @@ import { NextRequest } from 'next/server'
 import { checkRateLimit } from '@/lib/agent/rate-limit'
 import { tools } from '@/lib/agent/tools'
 
-// The agent streams a multi-step tool loop, and the `openrouter/free`
-// auto-router can land on slow free models, so a single request can easily run
-// past Vercel's default function timeout (15s). Give the stream room to finish.
-// 60 is the max on the Hobby plan; raise toward 300 on Pro if needed.
 export const maxDuration = 60
 
-// Primary model: a fast, dependable, free model with solid tool-calling.
-// Override with a single model id via OPENROUTER_MODEL if needed.
 const PRIMARY_MODEL =
   process.env.OPENROUTER_MODEL?.trim() || 'openai/gpt-oss-20b:free'
-// Fallback: OpenRouter's free auto-router, which selects across available free
-// models server-side. OpenRouter tries the primary first and cascades here if
-// it's down, rate-limited, or refuses — see
 // https://openrouter.ai/docs/features/model-routing
 const FALLBACK_MODEL = 'openrouter/free'
-// Ordered routing list (primary first). Deduped so an OPENROUTER_MODEL override
-// of `openrouter/free` doesn't list it twice.
 const MODEL_ROUTE = [...new Set([PRIMARY_MODEL, FALLBACK_MODEL])]
 
 const MAX_USER_TURNS = 12
-// One step == one model generation. The AI SDK runs tools and loops
-// automatically until the model answers without calling a tool or this cap is
-// hit, whichever comes first.
 const MAX_STEPS = 8
 const MAX_MESSAGE_CHARS = 2000
 
@@ -151,8 +137,6 @@ export async function POST(req: NextRequest) {
     req.headers.get('referer') ??
     'https://mikeallisonjs.com'
 
-  // OpenRouter through the Vercel AI SDK. `model` is the primary; `models` is
-  // the ordered fallback list OpenRouter cascades through server-side.
   const openrouter = createOpenRouter({
     apiKey,
     headers: {
@@ -188,16 +172,12 @@ export async function POST(req: NextRequest) {
         if (signal.aborted) return
         try {
           controller.enqueue(encoder.encode(sseLine(payload)))
-        } catch {
-          // stream cancelled by consumer; drop further events
-        }
+        } catch {}
       }
       const close = () => {
         try {
           controller.close()
-        } catch {
-          // already closed by cancel()
-        }
+        } catch {}
       }
 
       try {
@@ -270,8 +250,6 @@ export async function POST(req: NextRequest) {
           }
         }
 
-        // `tool-calls` as the terminal reason means the step cap stopped us
-        // mid-loop before the model produced a final answer.
         if (finishReason === 'tool-calls') {
           send({
             type: 'done',

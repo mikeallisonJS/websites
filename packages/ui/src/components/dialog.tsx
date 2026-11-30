@@ -17,8 +17,6 @@ import {
 } from '@mikeallisonjs/ui/lib/lazy-popup'
 import { cn } from '@mikeallisonjs/ui/lib/utils'
 
-// The ui-sdk dialog loads with the content, not with the page. See
-// lib/lazy-popup.ts.
 const { preload: loadDialogPopup, Popup: DialogPopup } = createLazyPopup(
   () => import('@mikeallisonjs/ui/components/dialog-popup')
 )
@@ -63,7 +61,6 @@ function DialogOverlay(_props: React.ComponentProps<'div'>) {
 
 type LazyContentProps = React.ComponentProps<'div'> &
   Pick<DialogContentProps, 'initialFocus' | 'finalFocus' | 'keepMounted'> & {
-    // As in Radix: preventDefault() keeps the dialog open.
     onEscapeKeyDown?: (event: KeyboardEvent) => void
   }
 
