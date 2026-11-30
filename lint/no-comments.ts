@@ -112,6 +112,10 @@ export const noComments = defineRule({
 
     function isExported(node: Node) {
       if (EXPORTS.has(node.parent?.type ?? '')) return true
+      if (node.parent?.type === 'VariableDeclarator') {
+        const declaration = node.parent.parent
+        return declaration != null && isExported(declaration)
+      }
       if (node.parent?.type !== 'Program') return false
       exportedByList ??= namesExportedByList(program)
       const names = exportedByList

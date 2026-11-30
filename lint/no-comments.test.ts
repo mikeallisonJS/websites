@@ -40,6 +40,8 @@ new RuleTester().run('no-comments', noComments, {
     keep('export interface Props {\n  /** Its label. */\n  label: string\n}'),
     keep('export type Props = {\n  /** Its label. */\n  label: string\n}'),
     keep('export class Store {\n  /** Clears it. */\n  clear() {}\n}'),
+    keep('export const A = class {\n  /** Runs it. */\n  m() {}\n}'),
+    keep('const A = class {\n  /** Runs it. */\n  m() {}\n}\nexport { A }'),
     keep(
       'type Props = {\n  /** Its label. */\n  label: string\n}\nexport { type Props }'
     ),
@@ -66,6 +68,7 @@ new RuleTester().run('no-comments', noComments, {
       '// biome-ignore lint/suspicious/noShadowRestrictedNames: x\nconst a = 1'
     ),
     kill('/** Not exported. */\nfunction inc(n: number) { return n + 1 }'),
+    kill('const A = class {\n  /** Runs it. */\n  m() {}\n}'),
     kill('/** Before a statement. */\nconsole.log(1)'),
     kill('interface Props {\n  /** Its label. */\n  label: string\n}'),
     kill('export const site = {\n  /** Its name. */\n  name: "a"\n}'),
