@@ -42,10 +42,16 @@ export default defineConfig({
   lint: {
     ignorePatterns: IGNORE_PATTERNS,
     plugins: BASE_PLUGINS,
+    jsPlugins: ['./lint/no-comments.ts'],
     rules: {
-      'typescript/no-explicit-any': 'warn'
+      'typescript/no-explicit-any': 'warn',
+      'local/no-comments': 'error'
     },
     overrides: [
+      {
+        files: ['**/*.config.*'],
+        rules: { 'local/no-comments': 'off' }
+      },
       {
         // The Next.js apps.
         files: ['apps/*/**'],

@@ -22,7 +22,6 @@ export function ContentPage({
   title: string
   lead?: ReactNode
   eyebrow?: string
-  /** Optional parent link rendered above the title, e.g. back to a listing. */
   breadcrumb?: { href: string; label: string }
   children: ReactNode
 }) {

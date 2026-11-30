@@ -14,7 +14,6 @@ export function KdeWindow({
       id={id}
       className="mx-auto w-full max-w-[80rem] overflow-hidden rounded-[6px] border border-[#3d4248] bg-[#232629] shadow-[0_8px_32px_rgba(0,0,0,0.55)]"
     >
-      {/* Breeze title bar */}
       <div
         className="relative flex h-[30px] shrink-0 items-center px-2.5 font-mono text-[11px]"
         style={{
@@ -33,7 +32,6 @@ export function KdeWindow({
         <div className="w-12" />
       </div>
 
-      {/* Window body */}
       <div className="bg-[#232629]">{children}</div>
     </div>
   )

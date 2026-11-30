@@ -531,7 +531,6 @@ export function AgentTerminal() {
 
   return (
     <div className="mx-auto flex min-h-0 w-full max-w-[80rem] flex-1 flex-col overflow-hidden rounded-[6px] border border-[#3d4248] bg-[#232629] text-left shadow-[0_8px_32px_rgba(0,0,0,0.55)]">
-      {/* Breeze title bar */}
       <div
         className="relative flex h-[30px] shrink-0 items-center px-2.5 font-mono text-[11px]"
         style={{
@@ -567,7 +566,6 @@ export function AgentTerminal() {
         </span>
       </div>
 
-      {/* Transcript */}
       <div
         ref={scrollRef}
         className="flex flex-1 min-h-0 flex-col gap-3 overflow-y-auto px-4 py-4 font-mono text-[13px] leading-relaxed"
@@ -598,7 +596,6 @@ export function AgentTerminal() {
         )}
       </div>
 
-      {/* Suggestions */}
       {turns.length === 0 && (
         <div className="flex flex-wrap gap-1.5 border-t border-[#2e3338] bg-[#1e2226] px-4 py-3">
           {SUGGESTIONS.map((s) => (
@@ -615,7 +612,6 @@ export function AgentTerminal() {
         </div>
       )}
 
-      {/* Input */}
       <div className="relative">
         {!isAtBottom && (
           <div className="pointer-events-none absolute -top-8 left-0 right-0 flex justify-center">

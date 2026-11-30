@@ -8,7 +8,6 @@ import { asChildProps } from '@mikeallisonjs/ui/lib/as-child'
 import { usePopupContainer } from '@mikeallisonjs/ui/lib/popup-container'
 import { cn } from '@mikeallisonjs/ui/lib/utils'
 
-// ui-sdk has no Anchor part, so PopoverAnchor hands its element to the content.
 const AnchorContext = React.createContext<
   [Element | null, (anchor: Element | null) => void]
 >([null, () => {}])

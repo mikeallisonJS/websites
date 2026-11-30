@@ -117,7 +117,6 @@ describe('Select', () => {
         </DialogContent>
       </Dialog>
     )
-    // The dialog's ui-sdk code loads with its content.
     const trigger = await screen.findByRole('combobox', { name: 'Status' })
     await user.click(trigger)
     await settle()

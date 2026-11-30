@@ -2,32 +2,17 @@ import Link from 'next/link'
 
 import type { ReactNode } from 'react'
 
-/**
- * A small, dependency-free markdown → semantic-HTML renderer for the
- * statically-rendered content pages. Unlike the agent terminal's div-based
- * renderer, this emits real <h2>/<p>/<ul>/<a> elements so search engines and
- * AI crawlers get a clean, indexable document outline.
- *
- * It supports the subset of markdown used in this repo's content: ATX
- * headings, unordered lists, blockquotes, horizontal rules, paragraphs (with
- * hard-wrapped soft breaks joined), and inline bold / italic / code / links /
- * bare URLs / emails.
- */
-
 const LINK = 'text-[color:var(--polar-blue)] underline-offset-2 hover:underline'
 
-// One outer capturing group so String.split keeps the matched tokens in the
-// result — without it, split drops the delimiters and all inline markdown
-// (code/bold/italic/links/urls/emails) is silently stripped from the output.
 const INLINE_PATTERN = new RegExp(
   `(${[
-    '`[^`]+`', // inline code
-    '\\*\\*[^*]+\\*\\*', // bold
-    '\\*(?!\\*)[^*]+\\*(?!\\*)', // italic *
-    '_[^_]+_', // italic _
-    '\\[[^\\]]+\\]\\((?:https?:\\/\\/|mailto:|\\/)[^)\\s]+\\)', // [label](url)
-    'https?:\\/\\/[^\\s)>\\]]+', // bare url
-    '[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}' // email
+    '`[^`]+`',
+    '\\*\\*[^*]+\\*\\*',
+    '\\*(?!\\*)[^*]+\\*(?!\\*)',
+    '_[^_]+_',
+    '\\[[^\\]]+\\]\\((?:https?:\\/\\/|mailto:|\\/)[^)\\s]+\\)',
+    'https?:\\/\\/[^\\s)>\\]]+',
+    '[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}'
   ].join('|')})`,
   'g'
 )
@@ -143,7 +128,6 @@ export function Markdown({
       continue
     }
 
-    // Horizontal rule
     if (/^\s*([-*_])\1{2,}\s*$/.test(line)) {
       out.push(
         <hr key={key++} className="my-8 border-[color:var(--subtle-gray)]" />
@@ -152,7 +136,6 @@ export function Markdown({
       continue
     }
 
-    // Heading
     const heading = line.match(/^(#{1,6})\s+(.*)$/)
     if (heading) {
       const level = Math.min(6, heading[1]!.length + headingOffset)
@@ -166,7 +149,6 @@ export function Markdown({
       continue
     }
 
-    // Blockquote
     if (/^\s*>\s?/.test(line)) {
       const quote: string[] = []
       while (i < lines.length && /^\s*>\s?/.test(lines[i] ?? '')) {
@@ -184,9 +166,6 @@ export function Markdown({
       continue
     }
 
-    // Unordered list. Lazy continuation lines (a hard-wrapped item's
-    // following indented text) are folded into the current item, the same way
-    // paragraphs join soft wraps.
     if (/^\s*[-*+]\s+/.test(line)) {
       const items: string[] = []
       while (i < lines.length) {
@@ -197,7 +176,6 @@ export function Markdown({
           i++
           continue
         }
-        // Non-blank, non-structural line: continuation of the previous item.
         if (
           l.trim() !== '' &&
           items.length > 0 &&
@@ -224,7 +202,6 @@ export function Markdown({
       continue
     }
 
-    // Paragraph — gather consecutive plain lines and join soft wraps.
     const para: string[] = []
     while (i < lines.length) {
       const l = lines[i] ?? ''

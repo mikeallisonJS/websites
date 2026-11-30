@@ -13,7 +13,6 @@ export const metadata: Metadata = {
   alternates: { canonical: '/about' }
 }
 
-/** Question/answer pairs double as crawlable copy and an FAQPage rich result. */
 const faqs = [
   {
     q: 'Who is Mike Allison?',

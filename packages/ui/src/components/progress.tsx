@@ -25,7 +25,6 @@ function Progress({
       value={value ?? null}
       {...props}
     >
-      {/* ui-sdk sets the fill's width inline; w-0 leaves it empty while indeterminate, as Radix did. */}
       <ProgressPrimitive.ProgressIndicator className="bg-primary h-full w-0 transition-all" />
     </ProgressPrimitive.Progress>
   )

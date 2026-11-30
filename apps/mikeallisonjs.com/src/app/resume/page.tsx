@@ -19,8 +19,6 @@ export default async function ResumePage() {
   const resume = await getResume()
   if (!resume) notFound()
 
-  // The page <h1> already states the name; drop the body's leading H1 so the
-  // document outline stays clean.
   const body = resume.body.replace(/^#\s+.*\n+/, '')
 
   return (

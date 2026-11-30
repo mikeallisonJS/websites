@@ -17,3 +17,5 @@ jobs:
         run: vp install --frozen-lockfile
       - name: Run Oxlint and Oxfmt
         run: vp check
+      - name: Test the no-comments rule
+        run: vp test lint/

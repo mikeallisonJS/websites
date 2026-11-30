@@ -27,12 +27,6 @@ type SliderProps = Omit<
     onValueCommit?: (value: number[]) => void
   }
 
-// Radix took arrays and rendered a thumb per value, so this does too. Radix
-// also kept the thumbs inside the track, where ui-sdk centres them on their
-// value: the track is inset by half a thumb, and the rail and the fill reach
-// past it to the ends, so a thumb at either end sits where Radix's did. The
-// track is absolute, over ui-sdk's inline `relative`, so the inset doesn't
-// widen the slider in a flex row; it's still the thumbs' positioned box.
 function Slider({
   className,
   defaultValue,
@@ -50,8 +44,6 @@ function Slider({
     : Array.isArray(defaultValue)
       ? defaultValue
       : [min, max]
-  // ui-sdk names a single slider by its thumb, the range input that takes
-  // focus. Radix put these on the root, where they named nothing.
   const thumbName =
     values.length === 1
       ? { 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledBy }

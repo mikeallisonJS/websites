@@ -12,8 +12,6 @@ type CheckboxProps = Omit<
 > & {
   className?: string
   onCheckedChange?: (checked: CheckboxPrimitive.CheckedState) => void
-  // react-hook-form's `register` spreads one in. Radix put it on the button,
-  // where it never fired, so it is dropped.
   onChange?: React.FormEventHandler<HTMLButtonElement>
 }
 

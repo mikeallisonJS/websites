@@ -1,9 +1,5 @@
 'use client'
 
-// The ui-sdk dialog behind Dialog and Sheet. They load this file on first
-// open, or when a trigger is hovered, pressed or focused; keep it out of eager
-// imports. See lib/lazy-popup.ts.
-
 import * as DialogPrimitive from '@ui-sdk/react/dialog'
 import { XIcon } from 'lucide-react'
 import * as React from 'react'

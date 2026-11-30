@@ -57,7 +57,6 @@ describe('createLazyPopup', () => {
     const onOpenChange = vi.fn()
     render(<Harness onOpenChange={onOpenChange} />)
     const trigger = screen.getByRole('button', { name: 'Open' })
-    // The preloads on hover and press fail quietly; the open's load fails.
     await user.click(trigger)
     await vi.waitFor(() =>
       expect(onOpenChange).toHaveBeenLastCalledWith(false, {

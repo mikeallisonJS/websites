@@ -103,7 +103,6 @@ export const createMusicStore = (initProps?: Partial<MusicStoreProps>) => {
       audioRef.pause()
       audioRef.currentTime = 0
 
-      // Fix TypeScript error by ensuring source exists before setting it
       const source = playlist[index]?.source
       if (source) {
         audioRef.src = source

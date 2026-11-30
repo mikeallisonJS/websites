@@ -29,13 +29,11 @@ export function DesktopShell({
     setYearsExperience(new Date().getFullYear() - CAREER_START_YEAR)
   }, [])
 
-  // Restore from hash on mount
   useEffect(() => {
     const hash = window.location.hash.slice(1) as Section
     if (ALL.includes(hash)) setActive(hash)
   }, [])
 
-  // Keep URL in sync in focused mode
   useEffect(() => {
     if (mode === 'focused')
       history.replaceState(null, '', active === 'agent' ? '/' : `#${active}`)

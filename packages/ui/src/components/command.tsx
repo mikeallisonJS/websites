@@ -13,16 +13,11 @@ import {
 } from '@mikeallisonjs/ui/components/dialog'
 import { cn } from '@mikeallisonjs/ui/lib/utils'
 
-// The API matches the cmdk-based shadcn Command this replaced. cmdk uses ''
-// for "nothing highlighted"; ui-sdk uses null.
 const toSdkValue = (value: string | undefined) =>
   value === undefined ? undefined : value === '' ? null : value
 
 const LabelContext = React.createContext<string | undefined>(undefined)
 
-// cmdk let CommandInput control the search text; ui-sdk keeps it on the root.
-// The root always controls its query, from CommandInput's value when it has
-// one, and tells CommandInput's onValueChange when it changes.
 type SearchBridge = {
   setInputValue: (value: string | undefined) => void
   setOnInputValueChange: (
@@ -161,8 +156,6 @@ function CommandInput({
   )
 }
 
-// cmdk let CommandEmpty sit inside the list. ui-sdk's list is a listbox, which
-// may only hold options and groups, so a direct CommandEmpty moves out before it.
 function CommandList({
   className,
   children,
@@ -257,8 +250,6 @@ function CommandItem({
     },
     [ref]
   )
-  // cmdk identified an item by its value, or its text without one, for
-  // searching, highlighting and onSelect alike.
   const text = (value ?? (textOf(props.children) || undefined))?.trim()
   return (
     <CommandPrimitive.CommandItem
@@ -280,7 +271,6 @@ function CommandItem({
   )
 }
 
-// The text an item's children render, as cmdk read it from the DOM.
 function textOf(node: React.ReactNode): string {
   if (typeof node === 'string' || typeof node === 'number') return String(node)
   if (Array.isArray(node)) return node.map(textOf).join('')

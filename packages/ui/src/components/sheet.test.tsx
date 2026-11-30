@@ -16,15 +16,12 @@ import {
 } from '@mikeallisonjs/ui/components/sheet'
 import { settle } from '@mikeallisonjs/ui/lib/test-dom'
 
-// Counts loads of the chunk with ui-sdk's dialog in it.
 const chunk = vi.hoisted(() => ({ loads: 0 }))
 vi.mock('@mikeallisonjs/ui/components/dialog-popup', async (importOriginal) => {
   chunk.loads++
   return importOriginal()
 })
 
-// The shape of captainofbass.com's mobile nav: controlled, with links that
-// close it.
 function MobileNav({ onNavigate }: { onNavigate: (href: string) => void }) {
   const [open, setOpen] = React.useState(false)
   return (
@@ -54,7 +51,6 @@ function MobileNav({ onNavigate }: { onNavigate: (href: string) => void }) {
 }
 
 describe('Sheet', () => {
-  // First, before any other test loads the chunk.
   test('loads ui-sdk only once the trigger is focused', async () => {
     const user = userEvent.setup()
     render(<MobileNav onNavigate={vi.fn()} />)
@@ -114,8 +110,6 @@ describe('Sheet', () => {
   })
 
   test('focus returns to the trigger even when the click never focused it', async () => {
-    // Safari doesn't focus a button on click, so ui-sdk's fallback, the
-    // element focused before opening, would be the page.
     const user = userEvent.setup()
     render(<MobileNav onNavigate={vi.fn()} />)
     await settle()

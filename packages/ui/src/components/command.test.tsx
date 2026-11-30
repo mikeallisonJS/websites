@@ -23,8 +23,6 @@ const authors = [
   { id: 3, name: 'Valhalla DSP' }
 ]
 
-// The same shape as freevstvault's author filter. The input has a name, or
-// ui-sdk's 300ms check for unnamed controls throws when a test runs slowly.
 function AuthorFilter({ onSelect }: { onSelect: (value: string) => void }) {
   return (
     <Command>

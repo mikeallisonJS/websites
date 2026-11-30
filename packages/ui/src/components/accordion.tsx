@@ -14,9 +14,6 @@ type AccordionBaseProps = Omit<
   disabled?: boolean
 }
 
-// The API matches the Radix-based shadcn Accordion this replaced: one string
-// with `type="single"`, where '' means closed, or an array with "multiple".
-// ui-sdk always uses an array.
 type AccordionProps =
   | (AccordionBaseProps & {
       type: 'single'

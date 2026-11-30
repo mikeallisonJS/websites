@@ -54,7 +54,6 @@ function ModeToggle({
   )
 }
 
-// A child component with its own onClick, which the menu item doesn't see.
 function Row(props: React.ComponentProps<'div'>) {
   return <div {...props} />
 }
