@@ -1,6 +1,4 @@
-import type { init } from '@sentry/nextjs'
-
-type DataCollection = NonNullable<Parameters<typeof init>[0]['dataCollection']>
+import type { DataCollection } from '@sentry/core'
 
 const PII_HEADER_DENYLIST = ['forwarded', '-ip', 'remote-', 'via', '-user']
 
