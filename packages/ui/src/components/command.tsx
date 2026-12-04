@@ -156,11 +156,7 @@ function CommandInput({
   )
 }
 
-function CommandList({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<'div'>) {
+function hoistCommandEmpty(children: React.ReactNode) {
   const empty: React.ReactNode[] = []
   const items: React.ReactNode[] = []
   React.Children.forEach(children, (child) => {
@@ -169,6 +165,15 @@ function CommandList({
       : items
     ).push(child)
   })
+  return { empty, items }
+}
+
+function CommandList({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<'div'>) {
+  const { empty, items } = hoistCommandEmpty(children)
   return (
     <>
       {empty}

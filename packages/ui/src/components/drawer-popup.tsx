@@ -33,6 +33,33 @@ type DrawerPopupProps = React.ComponentProps<'div'> &
     onEscapeKeyDown?: (event: KeyboardEvent) => void
   }
 
+function useEscapeClosesFromAnywhere({
+  active,
+  onClose,
+  onEscapeKeyDown,
+  setOpen
+}: {
+  active: boolean
+  onClose?: () => void
+  onEscapeKeyDown?: (event: KeyboardEvent) => void
+  setOpen: LazyRoot['setOpen']
+}) {
+  React.useEffect(() => {
+    if (!active) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || event.isComposing) return
+      if (document.activeElement?.closest('[popover]')) return
+      if (escapePrevented({ reason: 'escape-key', event }, onEscapeKeyDown)) {
+        return
+      }
+      onClose?.()
+      setOpen(false, { reason: 'escape-key', event })
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [active, onClose, onEscapeKeyDown, setOpen])
+}
+
 function DrawerPopup({
   root,
   side,
@@ -50,20 +77,12 @@ function DrawerPopup({
   const container = usePopupContainer()
   const { open, modal, setOpen } = root
 
-  React.useEffect(() => {
-    if (!open || modal !== false || !dismissible) return
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape' || event.isComposing) return
-      if (document.activeElement?.closest('[popover]')) return
-      if (escapePrevented({ reason: 'escape-key', event }, onEscapeKeyDown)) {
-        return
-      }
-      onClose?.()
-      setOpen(false, { reason: 'escape-key', event })
-    }
-    document.addEventListener('keydown', onKeyDown)
-    return () => document.removeEventListener('keydown', onKeyDown)
-  }, [open, modal, dismissible, onClose, onEscapeKeyDown, setOpen])
+  useEscapeClosesFromAnywhere({
+    active: open && modal === false && dismissible,
+    onClose,
+    onEscapeKeyDown,
+    setOpen
+  })
 
   return (
     <DrawerPrimitive.Drawer
