@@ -98,14 +98,14 @@ export const createMusicStore = (initProps?: Partial<MusicStoreProps>) => {
     setCurrentTrackIndex: (index: number) => {
       set({ currentTrackIndex: index, currentTime: 0 })
       const { audioRef, playlist, isPlaying } = get()
-      set({ currentTrack: playlist[index] ?? null })
+      const track = playlist[index]
+      set({ currentTrack: track ?? null })
       if (audioRef == null) return
       audioRef.pause()
       audioRef.currentTime = 0
 
-      const source = playlist[index]?.source
-      if (source) {
-        audioRef.src = source
+      if (track?.source) {
+        audioRef.src = track.source
       }
 
       if (isPlaying && audioRef) {
