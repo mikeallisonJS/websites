@@ -1,6 +1,7 @@
 import { projects } from '@/lib/agent/projects'
 import { getAllJobs, getAllPosts } from '@/lib/content'
 import { absoluteUrl, buildTimestamp } from '@/lib/site'
+import { validDateOr } from '@/lib/valid-date'
 
 import type { MetadataRoute } from 'next'
 
@@ -64,15 +65,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.5
   }))
 
-  const blogPages: MetadataRoute.Sitemap = posts.map((p) => {
-    const parsed = p.date ? new Date(`${p.date}T00:00:00Z`) : null
-    return {
-      url: absoluteUrl(`/blog/${p.slug}`),
-      lastModified: parsed && !Number.isNaN(parsed.getTime()) ? parsed : now,
-      changeFrequency: 'monthly',
-      priority: 0.7
-    }
-  })
+  const blogPages: MetadataRoute.Sitemap = posts.map((p) => ({
+    url: absoluteUrl(`/blog/${p.slug}`),
+    lastModified: validDateOr(p.date, now),
+    changeFrequency: 'monthly',
+    priority: 0.7
+  }))
 
   return [...staticPages, ...projectPages, ...experiencePages, ...blogPages]
 }

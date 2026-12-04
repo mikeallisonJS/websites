@@ -17,12 +17,7 @@ export default function Page() {
     <>
       <JsonLd data={[personSchema(), websiteSchema(), profilePageSchema()]} />
 
-      <section className="sr-only">
-        <h1>
-          {site.author} — {site.jobTitle}
-        </h1>
-        <p>{site.description}</p>
-      </section>
+      <CrawlerSummary />
 
       <Suspense fallback={null}>
         <DesktopShell
@@ -50,6 +45,17 @@ export default function Page() {
 
       <SiteFooter />
     </>
+  )
+}
+
+function CrawlerSummary() {
+  return (
+    <section className="sr-only">
+      <h1>
+        {site.author} — {site.jobTitle}
+      </h1>
+      <p>{site.description}</p>
+    </section>
   )
 }
 
