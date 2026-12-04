@@ -165,19 +165,19 @@ export async function POST(req: NextRequest) {
     })
   }
 
+  let closed = false
+
   const stream = new ReadableStream({
     async start(controller) {
       const encoder = new TextEncoder()
       const send = (payload: unknown) => {
-        if (signal.aborted) return
-        try {
-          controller.enqueue(encoder.encode(sseLine(payload)))
-        } catch {}
+        if (closed || signal.aborted) return
+        controller.enqueue(encoder.encode(sseLine(payload)))
       }
       const close = () => {
-        try {
-          controller.close()
-        } catch {}
+        if (closed) return
+        closed = true
+        controller.close()
       }
 
       try {
@@ -250,7 +250,8 @@ export async function POST(req: NextRequest) {
           }
         }
 
-        if (finishReason === 'tool-calls') {
+        const stoppedAtStepCap = finishReason === 'tool-calls'
+        if (stoppedAtStepCap) {
           send({
             type: 'done',
             finish: 'max_tool_rounds',
@@ -270,6 +271,7 @@ export async function POST(req: NextRequest) {
       }
     },
     cancel() {
+      closed = true
       abortController.abort()
     }
   })
