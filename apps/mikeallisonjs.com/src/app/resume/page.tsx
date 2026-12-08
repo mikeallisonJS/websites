@@ -9,6 +9,10 @@ import { site } from '@/lib/site'
 
 import type { Metadata } from 'next'
 
+function withoutLeadingHeading(body: string) {
+  return body.replace(/^#\s+.*\n+/, '')
+}
+
 export const metadata: Metadata = {
   title: 'Resume',
   description: `The full resume / CV of ${site.author}, ${site.jobTitle} — skills, career history, certifications, and education.`,
@@ -18,8 +22,6 @@ export const metadata: Metadata = {
 export default async function ResumePage() {
   const resume = await getResume()
   if (!resume) notFound()
-
-  const body = resume.body.replace(/^#\s+.*\n+/, '')
 
   return (
     <>
@@ -35,7 +37,10 @@ export default async function ResumePage() {
         title="Resume"
         lead={resume.focus ?? resume.title}
       >
-        <Markdown content={body} headingOffset={0} />
+        <Markdown
+          content={withoutLeadingHeading(resume.body)}
+          headingOffset={0}
+        />
       </ContentPage>
     </>
   )
