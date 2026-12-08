@@ -14,7 +14,6 @@ import {
 } from '@mikeallisonjs/ui/components/tooltip'
 import { settle } from '@mikeallisonjs/ui/lib/test-dom'
 
-// A tooltip within 400ms of another one opens at once, skipping its delay.
 const cool = () => act(() => new Promise((r) => setTimeout(r, 450)))
 
 function ScoreButton({

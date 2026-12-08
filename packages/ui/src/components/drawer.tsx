@@ -17,8 +17,6 @@ import {
 } from '@mikeallisonjs/ui/lib/lazy-popup'
 import { cn } from '@mikeallisonjs/ui/lib/utils'
 
-// The ui-sdk drawer loads with the content, not with the page. See
-// lib/lazy-popup.ts.
 const { preload: loadDrawerPopup, Popup: DrawerPopup } = createLazyPopup(
   () => import('@mikeallisonjs/ui/components/drawer-popup')
 )
@@ -39,9 +37,6 @@ const DrawerOptionsContext = React.createContext<DrawerOptions>({
   autoFocus: false
 })
 
-// The vaul props callers used. `onClose` runs when the drawer closes itself:
-// Escape, a swipe, an outside press or a Close part. Snap points are
-// fractions of the screen or pixels, as in vaul, and also rem, % or 'content'.
 function Drawer({
   children,
   direction = 'bottom',
@@ -59,7 +54,6 @@ function Drawer({
   autoFocus?: boolean
   onClose?: () => void
   snapPoints?: SnapPoint[]
-  // vaul's null, nothing chosen, opens at the first point.
   activeSnapPoint?: SnapPoint | null
   setActiveSnapPoint?: (snapPoint: SnapPoint) => void
 }) {
@@ -126,7 +120,6 @@ function DrawerContent({
   ...props
 }: React.ComponentProps<'div'> &
   Pick<DrawerContentProps, 'initialFocus' | 'finalFocus' | 'keepMounted'> & {
-    // As in vaul: preventDefault() keeps the drawer open.
     onEscapeKeyDown?: (event: KeyboardEvent) => void
   }) {
   const root = useLazyRootContext('DrawerContent')
@@ -149,7 +142,6 @@ function DrawerContent({
       snapPoints={snapPoints}
       snapPoint={activeSnapPoint}
       onSnapPointChange={setActiveSnapPoint}
-      // vaul kept focus where it was unless `autoFocus` was set.
       initialFocus={props.initialFocus ?? (autoFocus ? 'auto' : 'none')}
       backdropClassName="bg-black/50"
       className={cn(

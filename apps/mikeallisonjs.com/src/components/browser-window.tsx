@@ -18,7 +18,6 @@ export function BrowserWindow({
       id={id}
       className="mx-auto w-full max-w-[80rem] overflow-hidden rounded-[6px] border border-[#3d4248] bg-[#232629] shadow-[0_8px_32px_rgba(0,0,0,0.55)]"
     >
-      {/* Breeze title bar */}
       <div
         className="relative flex h-[30px] shrink-0 items-center px-2.5 font-mono text-[11px]"
         style={{
@@ -37,7 +36,6 @@ export function BrowserWindow({
         <div className="w-12" />
       </div>
 
-      {/* Navigation bar */}
       <div
         className="flex items-center gap-1.5 px-3 py-1.5"
         style={{ background: '#31363b', borderBottom: '1px solid #2e3338' }}
@@ -98,7 +96,6 @@ export function BrowserWindow({
           </svg>
         </button>
 
-        {/* URL bar */}
         <div className="flex flex-1 items-center gap-2 rounded-full bg-[#1e2226] px-3 py-[5px] font-mono text-[12px]">
           <svg
             className="h-3.5 w-3.5 shrink-0 text-[#3daee9]"
@@ -128,7 +125,6 @@ export function BrowserWindow({
         </button>
       </div>
 
-      {/* Page content */}
       <div className={contentClassName}>{children}</div>
     </div>
   )

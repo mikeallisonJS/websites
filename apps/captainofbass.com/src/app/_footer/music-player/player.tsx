@@ -137,8 +137,6 @@ export default function Player({
         onClose={closeDrawer}
         modal={false}
       >
-        {/* The drawer opens in the browser's top layer, above any z-index, so on
-            wide screens it stops above the player bar instead of under it. */}
         <DrawerContent className={cn('md:mb-[62px]', className, 'bg-white/60')}>
           <DrawerTitle>Playlist</DrawerTitle>
           <div className="flex pt-2 md:hidden">

@@ -8,11 +8,6 @@ import {
 } from '@/lib/content'
 import { site } from '@/lib/site'
 
-/**
- * /llms-full.txt — the entire profile as a single plain-text document, so a
- * model can ingest everything about Mike in one fetch without crawling. Built
- * in a cached function so the route prerenders under `cacheComponents`.
- */
 async function render(): Promise<string> {
   'use cache'
   const [resume, jobs, posts] = await Promise.all([

@@ -18,7 +18,6 @@ import {
 } from '@mikeallisonjs/ui/components/dialog'
 import { settle } from '@mikeallisonjs/ui/lib/test-dom'
 
-// Counts loads of the chunk with ui-sdk's dialog in it.
 const chunk = vi.hoisted(() => ({ loads: 0 }))
 vi.mock('@mikeallisonjs/ui/components/dialog-popup', async (importOriginal) => {
   chunk.loads++
@@ -54,7 +53,6 @@ function Merge({
 }
 
 describe('Dialog', () => {
-  // First, before any other test loads the chunk.
   test('loads ui-sdk only once the trigger is hovered, and opens a named dialog', async () => {
     const user = userEvent.setup()
     render(<Merge />)
@@ -132,7 +130,6 @@ describe('Dialog', () => {
       <Dialog defaultOpen>
         <DialogContent showCloseButton={false}>
           <DialogTitle>Account</DialogTitle>
-          {/* Non-modal, so pressing Close outside it isn't an outside press. */}
           <Dialog modal={false}>
             <DialogTrigger>Change password</DialogTrigger>
             <DialogClose>Close password</DialogClose>

@@ -4,19 +4,12 @@ import { z } from 'zod'
 import { getJob, listJobs, readResume, searchCorpus } from './corpus'
 import { getProject, listProjects } from './projects'
 
-// Tool executors return a string that is fed straight back to the model and
-// streamed to the client as the tool result. Errors are caught and returned as
-// a JSON error string (rather than thrown) so a single failing lookup never
-// derails the agent's tool loop.
 function jsonError(err: unknown): string {
   return JSON.stringify({
     error: err instanceof Error ? err.message : String(err)
   })
 }
 
-// Annotated rather than only `satisfies ToolSet`: the inferred literal type
-// references `@ai-sdk/provider`, a transitive dependency TypeScript cannot name
-// under pnpm's isolated node_modules, which fails the production type check.
 export const tools: ToolSet = {
   list_projects: tool({
     description:

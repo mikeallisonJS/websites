@@ -27,12 +27,15 @@ type SliderProps = Omit<
     onValueCommit?: (value: number[]) => void
   }
 
-// Radix took arrays and rendered a thumb per value, so this does too. Radix
-// also kept the thumbs inside the track, where ui-sdk centres them on their
-// value: the track is inset by half a thumb, and the rail and the fill reach
-// past it to the ends, so a thumb at either end sits where Radix's did. The
-// track is absolute, over ui-sdk's inline `relative`, so the inset doesn't
-// widen the slider in a flex row; it's still the thumbs' positioned box.
+const TRACK_INSET_FOR_THUMB =
+  'absolute! data-[orientation=horizontal]:inset-x-2 data-[orientation=horizontal]:top-1/2 data-[orientation=horizontal]:h-1.5 data-[orientation=horizontal]:-translate-y-1/2 data-[orientation=vertical]:inset-y-2 data-[orientation=vertical]:left-1/2 data-[orientation=vertical]:w-1.5 data-[orientation=vertical]:-translate-x-1/2'
+
+const RAIL_FULL_LENGTH =
+  'before:bg-muted relative flex grow items-center before:absolute before:rounded-full data-[orientation=horizontal]:h-4 data-[orientation=horizontal]:w-full data-[orientation=horizontal]:before:inset-x-0 data-[orientation=horizontal]:before:h-1.5 data-[orientation=vertical]:h-full data-[orientation=vertical]:w-4 data-[orientation=vertical]:flex-col data-[orientation=vertical]:before:inset-y-0 data-[orientation=vertical]:before:w-1.5'
+
+const FILL_OVERHANG_TO_RAIL_END =
+  'bg-primary before:bg-primary before:absolute data-[orientation=horizontal]:before:inset-y-0 data-[orientation=horizontal]:before:right-full data-[orientation=horizontal]:before:w-2 data-[orientation=horizontal]:before:rounded-l-full data-[orientation=vertical]:before:inset-x-0 data-[orientation=vertical]:before:top-full data-[orientation=vertical]:before:h-2 data-[orientation=vertical]:before:rounded-b-full'
+
 function Slider({
   className,
   defaultValue,
@@ -50,8 +53,6 @@ function Slider({
     : Array.isArray(defaultValue)
       ? defaultValue
       : [min, max]
-  // ui-sdk names a single slider by its thumb, the range input that takes
-  // focus. Radix put these on the root, where they named nothing.
   const thumbName =
     values.length === 1
       ? { 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledBy }
@@ -76,9 +77,11 @@ function Slider({
       {...groupName}
       {...props}
     >
-      <SliderPrimitive.SliderControl className="before:bg-muted relative flex grow items-center before:absolute before:rounded-full data-[orientation=horizontal]:h-4 data-[orientation=horizontal]:w-full data-[orientation=horizontal]:before:inset-x-0 data-[orientation=horizontal]:before:h-1.5 data-[orientation=vertical]:h-full data-[orientation=vertical]:w-4 data-[orientation=vertical]:flex-col data-[orientation=vertical]:before:inset-y-0 data-[orientation=vertical]:before:w-1.5">
-        <SliderPrimitive.SliderTrack className="absolute! data-[orientation=horizontal]:inset-x-2 data-[orientation=horizontal]:top-1/2 data-[orientation=horizontal]:h-1.5 data-[orientation=horizontal]:-translate-y-1/2 data-[orientation=vertical]:inset-y-2 data-[orientation=vertical]:left-1/2 data-[orientation=vertical]:w-1.5 data-[orientation=vertical]:-translate-x-1/2">
-          <SliderPrimitive.SliderIndicator className="bg-primary before:bg-primary before:absolute data-[orientation=horizontal]:before:inset-y-0 data-[orientation=horizontal]:before:right-full data-[orientation=horizontal]:before:w-2 data-[orientation=horizontal]:before:rounded-l-full data-[orientation=vertical]:before:inset-x-0 data-[orientation=vertical]:before:top-full data-[orientation=vertical]:before:h-2 data-[orientation=vertical]:before:rounded-b-full" />
+      <SliderPrimitive.SliderControl className={RAIL_FULL_LENGTH}>
+        <SliderPrimitive.SliderTrack className={TRACK_INSET_FOR_THUMB}>
+          <SliderPrimitive.SliderIndicator
+            className={FILL_OVERHANG_TO_RAIL_END}
+          />
           {values.map((_, index) => (
             <SliderPrimitive.SliderThumb
               key={index}

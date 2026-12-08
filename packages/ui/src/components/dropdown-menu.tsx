@@ -105,23 +105,24 @@ function DropdownMenuItem({
       onClick={onClick}
       onKeyDown={(event) => {
         onKeyDown?.(event)
-        // Radix chose an item from the keyboard by clicking it, so an onClick
-        // ran for Enter and Space too, the item's or its asChild child's.
-        // ui-sdk calls only onSelect.
         if (
           (onClick || childHasOnClick(asChild, children)) &&
-          !event.defaultPrevented &&
-          !props.disabled &&
-          (event.key === 'Enter' || event.key === ' ')
+          !props.disabled
         ) {
-          event.preventDefault()
-          event.currentTarget.click()
+          clickOnKeyboardSelect(event)
         }
       }}
       {...props}
       {...asChildProps(asChild, children)}
     />
   )
+}
+
+function clickOnKeyboardSelect(event: React.KeyboardEvent<HTMLElement>) {
+  if (event.defaultPrevented) return
+  if (event.key !== 'Enter' && event.key !== ' ') return
+  event.preventDefault()
+  event.currentTarget.click()
 }
 
 function childHasOnClick(
@@ -208,7 +209,6 @@ function DropdownMenuRadioItem({
   )
 }
 
-// A plain element, as Radix's was: ui-sdk's group label works only inside a group.
 function DropdownMenuLabel({
   className,
   inset,

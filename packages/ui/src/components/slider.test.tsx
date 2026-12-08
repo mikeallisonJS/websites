@@ -8,8 +8,6 @@ import { describe, expect, test, vi } from 'vitest'
 import { Slider } from '@mikeallisonjs/ui/components/slider'
 import { settle } from '@mikeallisonjs/ui/lib/test-dom'
 
-// The music player's seek bar: it follows the track until a drag starts, and
-// seeks once the drag ends.
 function SeekBar({
   time,
   onSeek
@@ -42,11 +40,9 @@ function SeekBar({
 
 const mouse = { pointerId: 1, pointerType: 'mouse', button: 0, buttons: 1 }
 
-// Moves are read once per animation frame.
 const nextFrame = () =>
   act(() => new Promise((resolve) => requestAnimationFrame(resolve)))
 
-// jsdom has no layout: give the track a 200px box at x=100.
 function layOut(track: Element) {
   track.getBoundingClientRect = () =>
     ({
@@ -112,7 +108,6 @@ describe('Slider', () => {
     const control = document.querySelector('[data-slot=slider-control]')!
     layOut(document.querySelector('[data-slot=slider-track]')!)
     const thumb = screen.getByRole('slider', { name: 'Seek' })
-    // Press the track at a quarter, then drag to three quarters.
     await act(async () => {
       fireEvent.pointerDown(control, { ...mouse, clientX: 150, clientY: 3 })
     })
@@ -122,7 +117,6 @@ describe('Slider', () => {
     })
     await nextFrame()
     expect(thumb).toHaveProperty('value', '150')
-    // The track keeps playing; the thumb stays under the pointer.
     rerender(<SeekBar time={11} onSeek={onSeek} />)
     await settle()
     expect(thumb).toHaveProperty('value', '150')

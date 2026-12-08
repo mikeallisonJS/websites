@@ -1,8 +1,7 @@
 'use client'
 
 import { captureException } from '@sentry/nextjs'
-// biome-ignore lint/suspicious/noShadowRestrictedNames: <explanation>
-import Error from 'next/error'
+import NextError from 'next/error'
 import { useEffect } from 'react'
 
 export default function GlobalError(props: { error: unknown }) {
@@ -13,7 +12,7 @@ export default function GlobalError(props: { error: unknown }) {
   return (
     <html lang="en">
       <body>
-        <Error statusCode={500} title="Error" />
+        <NextError statusCode={500} title="Error" />
       </body>
     </html>
   )

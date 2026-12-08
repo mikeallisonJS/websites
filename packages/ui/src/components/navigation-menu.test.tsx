@@ -16,8 +16,6 @@ import {
 } from '@mikeallisonjs/ui/components/navigation-menu'
 import { settle } from '@mikeallisonjs/ui/lib/test-dom'
 
-// Stands in for next/link with `legacyBehavior`, which clones its child with
-// the href and a click handler.
 function LegacyLink({
   href,
   onNavigate,

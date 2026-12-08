@@ -5,13 +5,6 @@ import * as React from 'react'
 
 import { asChildProps } from '@mikeallisonjs/ui/lib/as-child'
 
-// ui-sdk's popups share an engine for focus, dismissal, motion and the top
-// layer that costs ~35–45 KB gzip. Dialog, Sheet and Drawer sit in layouts, so
-// their roots, triggers and close buttons stay light, and the content loads the
-// ui-sdk popup from its own chunk on first open, or earlier when a trigger is
-// hovered, pressed or focused. Once loaded, the popup stays mounted, so closing
-// still animates and opening again is instant.
-
 type OpenChangeDetails = { reason: string; event?: Event }
 
 type LazyRootOptions = {
@@ -23,12 +16,10 @@ type LazyRootOptions = {
 
 type LazyRoot = {
   open: boolean
-  // Whether it has opened since it mounted. The popup renders from then on.
   mounted: boolean
   setOpen: (open: boolean, details: OpenChangeDetails) => void
   modal: boolean | 'trap-focus'
   triggerRef: React.RefObject<HTMLElement | null>
-  // Focus goes back to the trigger on close; without one, ui-sdk's own order.
   finalFocus: () => HTMLElement | null
 }
 
@@ -64,8 +55,6 @@ function useLazyRoot({
   )
 }
 
-// Each root starts a fresh LoadedPartsContext, so a Close beside a nested
-// popup's content closes that popup, not the loaded one around it.
 function LazyRootProvider({
   root,
   children
@@ -86,8 +75,6 @@ function useLazyRootContext(part: string) {
   return root
 }
 
-// The ui-sdk parts a loaded popup hands to the light Title, Description and
-// Close wrappers rendered inside it.
 type LoadedParts = {
   Title: React.ElementType
   Description: React.ElementType
@@ -96,8 +83,6 @@ type LoadedParts = {
 
 const LoadedPartsContext = React.createContext<LoadedParts | null>(null)
 
-// Title and Description render inside loaded content, so they take ui-sdk's
-// parts from it, which name and describe the popup.
 function LoadedPart({
   kind,
   fallback,
@@ -110,10 +95,6 @@ function LoadedPart({
   return React.createElement(parts?.[kind] ?? fallback, props)
 }
 
-// A popup chunk that fails to load (offline, or a deployment that removed it)
-// closes the popup and loads again on the next open, instead of
-// reaching the page's error boundary. React.lazy keeps a failed load, so a
-// retry needs a new lazy component.
 class PopupLoadError extends Error {}
 
 function createLazyPopup<P extends { root: LazyRoot }>(
@@ -124,7 +105,6 @@ function createLazyPopup<P extends { root: LazyRoot }>(
       throw new PopupLoadError('A popup failed to load', { cause: error })
     })
   let Lazy = React.lazy(loadOnce)
-  // Loading ahead of an open is a hint, so its failure is left to the open.
   const preload = () => void load().catch(() => {})
 
   type BoundaryProps = { popup: P }
@@ -137,7 +117,6 @@ function createLazyPopup<P extends { root: LazyRoot }>(
       return { error, failed: true }
     }
     componentDidCatch(error: unknown) {
-      // React logs the error it caught.
       if (!(error instanceof PopupLoadError)) return
       Lazy = React.lazy(loadOnce)
       this.props.popup.root.setOpen(false, { reason: 'load-error' })
@@ -156,13 +135,11 @@ function createLazyPopup<P extends { root: LazyRoot }>(
           React.createElement(Lazy as React.ComponentType<P>, this.props.popup)
         )
       }
-      // Anything else the content throws is the page's to handle.
       if (!(this.state.error instanceof PopupLoadError)) throw this.state.error
       return null
     }
   }
 
-  // A function component, so `ref` reaches the popup's content.
   function Popup(props: P) {
     return React.createElement(Boundary, { popup: props })
   }
@@ -180,7 +157,6 @@ type LightButtonProps = Omit<React.ComponentProps<'button'>, 'value'> & {
   asChild?: boolean
 }
 
-// A trigger that toggles the root and starts loading the popup on intent.
 function renderLazyTrigger(
   root: LazyRoot,
   slot: string,
@@ -200,12 +176,9 @@ function renderLazyTrigger(
   return renderElement(
     'button',
     {
-      // As Radix did, also for an asChild child; a type on the child wins.
       type: 'button',
       'data-slot': slot,
       'aria-haspopup': 'dialog',
-      // As in ui-sdk: a modal's trigger is inert while it's open, so
-      // aria-expanded would only ever say "collapsed".
       'aria-expanded': root.modal === true ? undefined : root.open,
       'data-open': root.open ? '' : undefined,
       'data-closed': root.open ? undefined : '',
@@ -227,7 +200,6 @@ function renderLazyTrigger(
   )
 }
 
-// Inside loaded content, ui-sdk's Close part; elsewhere a button that closes.
 function renderLazyClose(
   root: LazyRoot,
   parts: LoadedParts | null,

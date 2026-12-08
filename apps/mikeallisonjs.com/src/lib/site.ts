@@ -6,22 +6,18 @@
 export const site = {
   url: 'https://mikeallisonjs.com',
   name: 'mikeallisonJS',
-  /** Used in <title> templates and OpenGraph site_name. */
   shortName: 'mikeallisonJS',
   author: 'Mike Allison',
   jobTitle: 'Staff / Principal Software Engineer',
   email: 'dj.mikeallison@gmail.com',
   location: 'United States',
-  /** One-liner reused across metadata, the homepage, and llms.txt. */
   tagline:
     'Over 25 years designing cutting-edge software for global, industry-leading businesses.',
   description:
     'Mike Allison is a Staff / Principal Software Engineer with 25+ years of full-stack experience — TypeScript, Next.js, React, GraphQL, AWS / Vercel, and AI integrations. Career spans EdTech, healthcare, contract management, global non-profits, and music software.',
-  /** Profiles that establish Mike as an entity to search and language models. */
   sameAs: ['https://github.com/mikeallisonJS'],
   github: 'https://github.com/mikeallisonJS',
   alumniOf: 'Western Kentucky University',
-  /** Topical expertise — feeds Person.knowsAbout in JSON-LD. */
   knowsAbout: [
     'TypeScript',
     'JavaScript',

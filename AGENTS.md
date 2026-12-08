@@ -32,6 +32,25 @@ Lint (Oxlint) and format (Oxfmt) settings live in the `lint` and `fmt` blocks of
 the root `vite.config.ts`; there is no ESLint or Prettier config in this repo.
 `vp install` delegates to pnpm, pinned by `packageManager` in `package.json`.
 
+## No comments
+
+Don't write comments in TS/JS, tests included. Fix what a comment would explain:
+rename, extract, add a type or a test. `local/no-comments`
+(`lint/no-comments.ts`, an Oxlint JS plugin) fails `vp check` and CI on any
+comment except:
+
+- a license header at the top of a file;
+- a tool directive (`eslint-disable*`/`oxlint-disable*` naming rules,
+  `@ts-expect-error` with a reason, `prettier-ignore`, `/// <reference>`,
+  `@vite-ignore`, `#__PURE__`, `v8`/`c8`/`istanbul ignore`, `@jsxImportSource`,
+  `@vitest-environment`);
+- a `/** */` doc directly before an exported declaration (`export` keyword or
+  `export { name }`), or a member of an exported class, interface or type;
+- a comment with an `http(s)://` link to the outside constraint it describes.
+
+`*.config.*` files and the ignore list above are out of scope. Test the rule
+with `vp test lint/`.
+
 ## Shared UI (`packages/ui`)
 
 shadcn-style components on [UI SDK](https://ui-sdk.dev) (`@ui-sdk/react`,

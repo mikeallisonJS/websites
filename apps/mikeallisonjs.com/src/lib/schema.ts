@@ -3,11 +3,6 @@ import { absoluteUrl, site } from '@/lib/site'
 import type { ProjectData } from '@/lib/agent/projects'
 import type { BlogMeta, JobDoc } from '@/lib/content'
 
-/**
- * Schema.org JSON-LD builders. A stable `@id` per entity lets the graph cross
- * -reference itself (e.g. every CreativeWork points back to the one Person),
- * which is what helps AI engines treat Mike as a single, well-defined entity.
- */
 const PERSON_ID = absoluteUrl('/#person')
 const WEBSITE_ID = absoluteUrl('/#website')
 
@@ -75,8 +70,6 @@ export function projectSchema(project: ProjectData): Schema {
 }
 
 export function jobSchema(job: JobDoc): Schema {
-  // An ongoing role uses `present` (or no end) in frontmatter; only emit
-  // `endDate` for a real date so the JSON-LD stays valid.
   const isOngoing = !job.end || job.end.toLowerCase() === 'present'
   return {
     '@context': 'https://schema.org',

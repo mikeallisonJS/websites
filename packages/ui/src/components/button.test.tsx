@@ -8,7 +8,6 @@ import { describe, expect, test, vi } from 'vitest'
 import { Button } from '@mikeallisonjs/ui/components/button'
 import { settle } from '@mikeallisonjs/ui/lib/test-dom'
 
-// Stands in for next/link: a component that forwards props and ref to an <a>.
 function FakeLink(props: React.ComponentProps<'a'>) {
   return <a data-link="" {...props} />
 }
@@ -115,7 +114,6 @@ describe('Button', () => {
   })
 
   test('uses no hooks, so a Server Component can render it', () => {
-    // Calling it outside a render throws if it uses a hook.
     const element = Button({
       asChild: true,
       children: <a href="https://example.com">Home</a>

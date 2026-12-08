@@ -1,13 +1,6 @@
 import { promises as fs } from 'node:fs'
 import path from 'node:path'
 
-/**
- * Server-side content loaders for the crawlable, statically-rendered pages
- * (resume, experience, blog). The agent's runtime corpus lives in
- * `agent/corpus.ts`; this module is the build-time counterpart that turns the
- * same markdown into indexable HTML. Loaders are marked `'use cache'` so they
- * prerender cleanly under Next's `cacheComponents`.
- */
 const CONTENT_ROOT = path.join(process.cwd(), 'content')
 
 type Frontmatter = Record<string, string | string[]>
@@ -84,8 +77,6 @@ export function formatMonth(value?: string): string {
   return names[idx] ? `${names[idx]} ${year}` : (year ?? value)
 }
 
-// ── Resume ──────────────────────────────────────────────────────────────────
-
 export type ResumeDoc = {
   name: string
   title: string
@@ -114,8 +105,6 @@ export async function getResume(): Promise<ResumeDoc | null> {
     return null
   }
 }
-
-// ── Experience (jobs) ─────────────────────────────────────────────────────────
 
 export type JobDoc = {
   slug: string
@@ -164,8 +153,6 @@ export async function getJobDoc(slug: string): Promise<JobDoc | null> {
   if (!/^[a-z0-9-]+$/i.test(slug)) return null
   return readJob(slug)
 }
-
-// ── Blog ──────────────────────────────────────────────────────────────────────
 
 export type BlogMeta = {
   slug: string

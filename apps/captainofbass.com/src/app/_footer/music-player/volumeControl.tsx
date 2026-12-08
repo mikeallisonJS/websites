@@ -14,7 +14,6 @@ export default function VolumeControl({
   volume,
   onVolumeChange
 }: VolumeControlProps) {
-  // Ensure volume is a valid number between 0-100
   const validVolume =
     !isNaN(volume) && isFinite(volume)
       ? Math.min(100, Math.max(0, volume))

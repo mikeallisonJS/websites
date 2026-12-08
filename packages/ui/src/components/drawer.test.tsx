@@ -15,15 +15,12 @@ import {
 import { Toggle } from '@mikeallisonjs/ui/components/toggle'
 import { settle } from '@mikeallisonjs/ui/lib/test-dom'
 
-// Counts loads of the chunk with ui-sdk's drawer in it.
 const chunk = vi.hoisted(() => ({ loads: 0 }))
 vi.mock('@mikeallisonjs/ui/components/drawer-popup', async (importOriginal) => {
   chunk.loads++
   return importOriginal()
 })
 
-// The shape of captainofbass.com's music player: a toggle in the player bar
-// opens a non-modal playlist drawer, and the store owns `open`.
 function Player({ onClose }: { onClose?: () => void }) {
   const [open, setOpen] = React.useState(false)
   const [played, setPlayed] = React.useState(0)
@@ -59,7 +56,6 @@ function Player({ onClose }: { onClose?: () => void }) {
 }
 
 describe('Drawer', () => {
-  // First, before any other test loads the chunk.
   test('loads ui-sdk on first open, not with the page', async () => {
     const user = userEvent.setup()
     render(<Player />)
@@ -86,10 +82,8 @@ describe('Drawer', () => {
     expect(document.querySelector('[data-slot=drawer-backdrop]')).toBeNull()
     expect(document.activeElement).toBe(toggle)
     expect(container.closest('[inert]')).toBeNull()
-    // The player bar behind it still takes presses.
     await user.click(screen.getByRole('button', { name: 'Play' }))
     expect(screen.getByText('1')).toBeTruthy()
-    // The toggle closes it again; the audio element was never remounted.
     await user.click(toggle)
     await settle()
     expect(screen.queryByRole('dialog')).toBeNull()
@@ -110,7 +104,6 @@ describe('Drawer', () => {
     expect(screen.queryByRole('dialog')).toBeNull()
     expect(onClose).toHaveBeenCalledTimes(1)
     expect(document.activeElement).toBe(toggle)
-    // Closed by its parent: no onClose, as with vaul.
     await user.click(toggle)
     await user.click(await screen.findByRole('button', { name: 'Track 2' }))
     await settle()

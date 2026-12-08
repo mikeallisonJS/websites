@@ -7,7 +7,8 @@ import { asChildProps } from '@mikeallisonjs/ui/lib/as-child'
 import { usePopupContainer } from '@mikeallisonjs/ui/lib/popup-container'
 import { cn } from '@mikeallisonjs/ui/lib/utils'
 
-// ui-sdk tooltips group without a provider; this only carries the delay.
+const RADIX_ARROW_HEIGHT = 10
+
 const DelayContext = React.createContext(0)
 
 function TooltipProvider({
@@ -69,8 +70,7 @@ function TooltipContent({
   >) {
   return (
     <TooltipPrimitive.TooltipContent
-      // Radix added the arrow's height, 10px, to the offset.
-      sideOffset={sideOffset + 10}
+      sideOffset={sideOffset + RADIX_ARROW_HEIGHT}
       className={cn(
         'bg-primary text-primary-foreground data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-ending-style:animate-out data-ending-style:fade-out-0 data-ending-style:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 w-fit origin-(--transform-origin) rounded-md px-3 py-1.5 text-xs text-balance',
         className

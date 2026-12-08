@@ -17,15 +17,7 @@ export default function Page() {
     <>
       <JsonLd data={[personSchema(), websiteSchema(), profilePageSchema()]} />
 
-      {/* The interactive desktop above carries the visual brand but exposes no
-          crawlable headline; this gives search and AI crawlers a real document
-          title and summary in the initial HTML. */}
-      <section className="sr-only">
-        <h1>
-          {site.author} — {site.jobTitle}
-        </h1>
-        <p>{site.description}</p>
-      </section>
+      <CrawlerSummary />
 
       <Suspense fallback={null}>
         <DesktopShell
@@ -53,6 +45,17 @@ export default function Page() {
 
       <SiteFooter />
     </>
+  )
+}
+
+function CrawlerSummary() {
+  return (
+    <section className="sr-only">
+      <h1>
+        {site.author} — {site.jobTitle}
+      </h1>
+      <p>{site.description}</p>
+    </section>
   )
 }
 
