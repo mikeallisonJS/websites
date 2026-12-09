@@ -22,15 +22,15 @@ allowBuilds:
 # GHSA-9wv6-86v2-598j, GHSA-j3q9-mxjg-w52f: path-to-regexp via vercel.
 overrides:
   '@fastify/busboy': 3.2.7
-  'brace-expansion@1': 1.1.21
+  'brace-expansion@1': 1.1.22
   'zod@3.22.4': 4.6.7
   'zod@4.1.11': 4.6.7
-  'undici@>=5 <7': 6.29.1
-  'undici@>=7 <8': 7.30.1
+  'undici@>=5 <7': 6.29.2
+  'undici@>=7 <8': 7.30.5
   smol-toml: 1.7.1
   path-to-regexp@6.1.0: 6.3.0
-  path-to-regexp@8.3.0: 8.4.0
+  path-to-regexp@8.3.0: 8.4.2
   'minimatch@10.1.1': 10.2.3
-  js-yaml@4.1.1: 4.3.2
+  js-yaml@4.1.1: 4.3.3
   '@vercel/container>tar': 7.5.21
   cross-spawn@7.0.6: 7.1.2
