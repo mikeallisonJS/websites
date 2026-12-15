@@ -338,7 +338,7 @@ importers:
   packages/ui:
     dependencies:
       '@hookform/resolvers':
-        specifier: ^7.0.16
+        specifier: ^7.0.12
         version: 7.0.16(@standard-schema/spec@1.1.0)(ajv-formats@2.1.1(ajv@8.20.0))(ajv@8.20.0)(react-hook-form@7.93.0(@types/react@19.3.3)(react@19.3.1))(zod@4.6.7)
       '@ui-sdk/core':
         specifier: 0.1.0-beta.25
