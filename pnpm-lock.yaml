@@ -188,7 +188,7 @@ overrides:
   zod@4.1.11: 4.6.7
   undici@>=5 <7: 6.29.2
   undici@>=7 <8: 7.30.5
-  smol-toml: 1.7.1
+  smol-toml: 1.9.0
   path-to-regexp@6.1.0: 6.3.0
   path-to-regexp@8.3.0: 8.4.0
   minimatch@10.1.1: 10.2.3
@@ -4614,8 +4614,8 @@ packages:
     resolution: {integrity: sha512-2wcC/oGxHis/BoHkkPwldgiPSYcpZK3JU28WoMVv55yHJgcZ8rlXvuG9iZggz+sU1d4bRgIGASwyWqjxu3FM0g==}
     engines: {node: '>=18'}
 
-  smol-toml@1.7.1:
-    resolution: {integrity: sha512-PPlsspAZ4jbMBu5DMFhfUGDQLu/vrL4SyBROVS37x8ynnVmFIs1VPBz1Co8Xks3TvpIaZXmU85y4DrQ+UyVFoQ==}
+  smol-toml@1.9.0:
+    resolution: {integrity: sha512-hpd+HLON7HdZXqYchMM/+LaTTbdK0AU3NngIJ4KVyWbY9bfQqdL9cD+4yf6dUoU2Ap4VsU0JkQi6FxAI1B2mXQ==}
     engines: {node: '>= 18'}
 
   sonner@2.0.8:
@@ -4802,6 +4802,7 @@ packages:
 
   tw-animate-css@1.4.0:
     resolution: {integrity: sha512-7bziOlRqH0hJx80h/3mbicLW7o8qLsH5+RaLR2t+OHM3D0JlWGODQKQ4cxbK7WlvmUxpcj6Kgu6EKqjrGFe3QQ==}
+    deprecated: Versions prior to 1.5.0 are no longer maintained. Please update to version 1.5.0+
 
   type-fest@0.7.1:
     resolution: {integrity: sha512-Ne2YiiGN8bmrmJJEuTWTLJR32nh/JdL1+PSicowtNb0WFpn59GK8/lfD61bVtzguz7b3PBt74nxpv/Pw5po5Rg==}
@@ -6853,7 +6854,7 @@ snapshots:
       jsonc-parser: 3.3.1
       luxon: 3.7.2
       sandbox: 4.11.1
-      smol-toml: 1.7.1
+      smol-toml: 1.9.0
       undici: 6.29.2
       uuid: 14.0.1
       zod: 4.6.7
@@ -6873,7 +6874,7 @@ snapshots:
   '@vercel/container@27.0.0(@vercel/build-utils@15.5.0)':
     dependencies:
       '@vercel/build-utils': 15.5.0
-      smol-toml: 1.7.1
+      smol-toml: 1.9.0
       tar: 8.0.2
     optional: true
 
@@ -7127,7 +7128,7 @@ snapshots:
       fs-extra: 11.1.1
       js-yaml: 4.3.2
       minimatch: 10.2.3
-      smol-toml: 1.7.1
+      smol-toml: 1.9.0
       zod: 4.6.7
     optional: true
 
@@ -7179,7 +7180,7 @@ snapshots:
       '@vercel/build-utils': 15.5.0
       execa: 5.1.1
       get-port: 5.1.1
-      smol-toml: 1.7.1
+      smol-toml: 1.9.0
     optional: true
 
   '@vercel/sandbox@3.9.1':
@@ -8825,7 +8826,7 @@ snapshots:
       mrmime: 2.0.1
       totalist: 3.0.1
 
-  smol-toml@1.7.1:
+  smol-toml@1.9.0:
     optional: true
 
   sonner@2.0.8(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
