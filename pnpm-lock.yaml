@@ -186,7 +186,7 @@ overrides:
   brace-expansion@1: 1.1.22
   zod@3.22.4: 4.6.7
   zod@4.1.11: 4.6.7
-  undici@>=5 <7: 6.29.2
+  undici@>=5 <7: 8.14.1
   undici@>=7 <8: 8.14.1
   smol-toml: 1.9.1
   path-to-regexp@6.1.0: 6.3.0
@@ -4767,10 +4767,6 @@ packages:
   undici-types@8.9.0:
     resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
 
-  undici@6.29.2:
-    resolution: {integrity: sha512-C+UmjyhIX6k9Mtr3VtxoPU6FmxV44MSEX/y/TSJG67OkAAYdrCUyBf9V9WGGejinKm/x3vj9CYCTmF5NV0cq2w==}
-    engines: {node: '>=18.17'}
-
   undici@8.14.1:
     resolution: {integrity: sha512-mZ8eZekRw1Cv94xAigmXNwZJqvLz8VSt4w61TYkf61twqjTMog818vNzOIbnnuUeyWE5VrKQHG3607WVwRHEGQ==}
     engines: {node: '>=22.19.0'}
@@ -6703,7 +6699,7 @@ snapshots:
       is-buffer: 2.0.5
       is-node-process: 1.2.0
       throttleit: 2.1.0
-      undici: 6.29.2
+      undici: 8.14.1
     optional: true
 
   '@vercel/build-utils@15.15.2':
@@ -6795,7 +6791,7 @@ snapshots:
       jsonc-parser: 3.3.1
       luxon: 3.7.2
       smol-toml: 1.9.1
-      undici: 6.29.2
+      undici: 8.14.1
       uuid: 14.0.1
       zod: 4.6.7
     transitivePeerDependencies:
@@ -7026,7 +7022,7 @@ snapshots:
       ts-morph: 12.0.0
       tsx: 4.21.0
       typescript: 5.9.3
-      undici: 6.29.2
+      undici: 8.14.1
     transitivePeerDependencies:
       - '@emnapi/core'
       - '@emnapi/runtime'
@@ -8848,9 +8844,6 @@ snapshots:
     optional: true
 
   undici-types@8.9.0: {}
-
-  undici@6.29.2:
-    optional: true
 
   undici@8.14.1: {}
 
