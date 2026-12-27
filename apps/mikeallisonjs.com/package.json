@@ -14,7 +14,7 @@
     "@tabler/icons-react": "^3.60.0",
     "ai": "^7.1.15",
     "babel-plugin-react-compiler": "^19.1.0-rc.1",
-    "motion": "^15.0.2",
+    "motion": "^15.0.3",
     "zod": "^4"
   }
 }
