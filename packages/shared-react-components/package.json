@@ -3,6 +3,6 @@
   "version": "2.0.0",
   "license": "MIT",
   "dependencies": {
-    "posthog-js": "^1.203.1"
+    "posthog-js": "^1.467.2"
   }
 }
