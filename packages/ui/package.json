@@ -11,7 +11,7 @@
     "./hooks/*": "./src/hooks/*.ts"
   },
   "dependencies": {
-    "@hookform/resolvers": "^7.0.12",
+    "@hookform/resolvers": "^7.0.29",
     "@ui-sdk/core": "0.1.0-beta.26",
     "@ui-sdk/react": "0.1.0-beta.26",
     "class-variance-authority": "^0.7.1",
