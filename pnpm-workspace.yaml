@@ -31,6 +31,6 @@ overrides:
   path-to-regexp@6.1.0: 6.3.0
   path-to-regexp@8.3.0: 9.0.1
   'minimatch@10.1.1': 10.2.6
-  js-yaml@4.1.1: 4.3.2
+  js-yaml@4.1.1: 4.3.3
   '@vercel/container>tar': 8.0.2
   cross-spawn@7.0.6: 7.1.2
