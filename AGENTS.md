@@ -77,8 +77,8 @@ and the component's page there.
 
 ## Agent skills
 
-Skills live in `.agents/skills/` (from `mattpocock/skills`), symlinked into
-`.claude/skills/`. Update with `npx skills@latest add mattpocock/skills`.
+Skills live in `.agents/skills/` (from `mattpocock/skills` and `t3dotgg/tstack`),
+symlinked into `.claude/skills/`. Update with `npx skills@latest update -p`.
 
 ### Issue tracker
 
