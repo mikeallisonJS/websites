@@ -24,7 +24,7 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-hook-form": "^7.94.0",
-    "react-resizable-panels": "^4.27.7",
+    "react-resizable-panels": "^4.28.0",
     "recharts": "3.11.3",
     "sonner": "^2.0.3",
     "tailwind-merge": "^3.7.3",
