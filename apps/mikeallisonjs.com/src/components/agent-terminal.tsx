@@ -101,7 +101,7 @@ const LINK_CLASSES =
 
 function renderInline(text: string): React.ReactNode[] {
   const parts = text.split(
-    /(`[^`]+`|\*\*[^*]+\*\*|\*(?!\*)[^*]+\*(?!\*)|_[^_]+_|\[[^\]]+\]\((?:https?:\/\/|mailto:|\/)[^)\s]+\)|https?:\/\/[^\s)>\]]+|[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g
+    /(`[^`]+`|\*\*[^*]+\*\*|\*(?!\*)[^*]+\*(?!\*)|_[^_]+_|\[[^\]]+\]\((?:(?:https?:\/\/|mailto:)[^)\s]+|\/[^)\s]*)\)|https?:\/\/[^\s)>\]]+|[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g
   )
   return parts.map((part, i) => {
     const key = `${i}:${part.slice(0, 16)}`
@@ -127,7 +127,7 @@ function renderInline(text: string): React.ReactNode[] {
         </em>
       )
     const mdLink = part.match(
-      /^\[([^\]]+)\]\(((?:https?:\/\/|mailto:|\/)[^)\s]+)\)$/
+      /^\[([^\]]+)\]\(((?:https?:\/\/|mailto:)[^)\s]+|\/[^)\s]*)\)$/
     )
     if (mdLink) {
       const label = mdLink[1] ?? ''
@@ -532,7 +532,7 @@ export function AgentTerminal() {
   return (
     <div className="mx-auto flex min-h-0 w-full max-w-[80rem] flex-1 flex-col overflow-hidden rounded-[6px] border border-[#3d4248] bg-[#232629] text-left shadow-[0_8px_32px_rgba(0,0,0,0.55)]">
       <div
-        className="relative flex h-[30px] shrink-0 items-center px-2.5 font-mono text-[11px]"
+        className="relative flex h-[30px] shrink-0 items-center px-2.5 font-mono text-xs"
         style={{
           background: 'linear-gradient(to bottom, #3b4045 0%, #31363b 100%)',
           borderBottom: '1px solid #2e3338'
@@ -543,17 +543,17 @@ export function AgentTerminal() {
           <span className="h-3 w-3 cursor-default rounded-full bg-[#3d4248] transition-colors hover:bg-[#f67400]" />
           <span className="h-3 w-3 cursor-default rounded-full bg-[#3d4248] transition-colors hover:bg-[#27ae60]" />
         </div>
-        <span className="pointer-events-none absolute left-1/2 -translate-x-1/2 text-[#7f8c8d]">
+        <span className="pointer-events-none absolute left-1/2 -translate-x-1/2 whitespace-nowrap text-[#a2acac]">
           Agent —{' '}
           <span className="text-[color:var(--polar-blue)]">mikeallison</span>
           <span className="text-[color:var(--neon-green)]">JS</span>
         </span>
         <span
-          className="ml-auto flex items-center gap-2 text-[#7f8c8d]"
+          className="ml-auto flex items-center gap-2 tabular-nums text-[#a2acac]"
           title={`${usage.prompt_tokens} in / ${usage.completion_tokens} out / ${usage.total_tokens} total tokens`}
         >
           <span className="hidden items-center gap-1 sm:inline-flex">
-            <span className="text-[#3daee9]">↑</span>
+            <span className="text-[#4bb4eb]">↑</span>
             {formatTokens(usage.prompt_tokens)}
           </span>
           <span className="hidden items-center gap-1 sm:inline-flex">
@@ -568,10 +568,13 @@ export function AgentTerminal() {
 
       <div
         ref={scrollRef}
-        className="flex flex-1 min-h-0 flex-col gap-3 overflow-y-auto px-4 py-4 font-mono text-[13px] leading-relaxed"
+        role="log"
+        aria-live="polite"
+        aria-label="Conversation with the agent"
+        className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain px-4 py-4 font-mono text-[13px] leading-relaxed sm:text-sm md:px-5 md:py-5 md:text-[15px]"
       >
         {turns.length === 0 && (
-          <div className="space-y-1.5 text-[color:var(--ui-gray)]">
+          <div className="space-y-2 text-[color:var(--ui-gray)]">
             <Line type="info">
               welcome to{' '}
               <span className="text-[color:var(--polar-blue)]">
@@ -597,14 +600,14 @@ export function AgentTerminal() {
       </div>
 
       {turns.length === 0 && (
-        <div className="flex flex-wrap gap-1.5 border-t border-[#2e3338] bg-[#1e2226] px-4 py-3">
+        <div className="flex flex-wrap gap-2 border-t border-[#2e3338] bg-[#1e2226] px-4 py-3 md:px-5">
           {SUGGESTIONS.map((s) => (
             <button
               key={s}
               type="button"
               onClick={() => void send(s)}
               disabled={busy}
-              className="rounded-full border border-[#3d4248] bg-white/[0.03] px-3 py-1 font-mono text-[11px] text-[#3daee9] transition-colors hover:border-[#3daee9]/50 hover:bg-white/[0.06] disabled:opacity-50"
+              className="min-h-9 rounded-full border border-[#3d4248] bg-white/[0.03] px-3.5 py-1 font-mono text-xs text-[#3daee9] transition-colors hover:border-[#3daee9]/50 hover:bg-white/[0.06] disabled:opacity-50 sm:min-h-8 md:text-[13px]"
             >
               {s}
             </button>
@@ -621,7 +624,7 @@ export function AgentTerminal() {
                 const el = scrollRef.current
                 if (el) el.scrollTop = el.scrollHeight
               }}
-              className="pointer-events-auto flex cursor-pointer items-center gap-1 rounded-full border border-[#3daee9]/40 bg-[#1b1e20]/90 px-3 py-1 font-mono text-[11px] text-[#3daee9] shadow-lg backdrop-blur-sm transition-colors hover:bg-[#1b1e20]"
+              className="pointer-events-auto flex cursor-pointer items-center gap-1 rounded-full border border-[#3daee9]/40 bg-[#1b1e20]/90 px-3 py-1 font-mono text-xs text-[#3daee9] shadow-lg backdrop-blur-sm transition-colors hover:bg-[#1b1e20]"
             >
               <svg className="h-3 w-3" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z" />
@@ -632,7 +635,7 @@ export function AgentTerminal() {
         )}
         <form
           onSubmit={onSubmit}
-          className="flex items-center gap-2 border-t border-[#2e3338] bg-[#1e2226] px-4 py-3 font-mono text-sm"
+          className="flex items-center gap-2 border-t border-[#2e3338] bg-[#1e2226] px-4 py-2 font-mono text-sm transition-colors focus-within:border-[#3daee9]/60 focus-within:bg-[#20252a] md:px-5 md:text-[15px]"
         >
           <span className="text-[color:var(--cosmic-violet)]">~</span>
           <span className="text-[color:var(--neon-green)]">$</span>
@@ -649,7 +652,8 @@ export function AgentTerminal() {
                   : 'ask about Mike — projects, jobs, skills'
             }
             disabled={busy}
-            className="flex-1 bg-transparent text-[color:var(--ghost-white)] placeholder:text-[color:var(--muted-text)] focus:outline-none disabled:opacity-60"
+            aria-label="Ask the agent about Mike"
+            className="min-w-0 flex-1 text-ellipsis bg-transparent py-1.5 text-base text-[color:var(--ghost-white)] placeholder:text-[color:var(--muted-text)] focus:outline-none disabled:opacity-60 sm:text-sm md:text-[15px]"
             autoComplete="off"
             spellCheck={false}
           />
@@ -659,7 +663,7 @@ export function AgentTerminal() {
               onClick={toggleSpeech}
               disabled={busy}
               aria-label={listening ? 'Stop listening' : 'Speak'}
-              className="shrink-0 text-[color:var(--muted-text)] transition-colors hover:text-[color:var(--ghost-white)] disabled:opacity-40"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded text-[color:var(--muted-text)] transition-colors hover:bg-white/[0.06] hover:text-[color:var(--ghost-white)] disabled:opacity-40"
             >
               <svg
                 className={`h-4 w-4 transition-colors ${listening ? 'animate-pulse text-[color:var(--neon-green)]' : ''}`}
@@ -682,7 +686,7 @@ export function AgentTerminal() {
                   ? 'Disable voice responses'
                   : 'Enable voice responses'
               }
-              className={`shrink-0 transition-colors hover:text-[color:var(--ghost-white)] ${ttsEnabled ? 'text-[#3daee9]' : 'text-[color:var(--muted-text)]'}`}
+              className={`-mr-2 flex h-9 w-9 shrink-0 items-center justify-center rounded transition-colors hover:bg-white/[0.06] hover:text-[color:var(--ghost-white)] ${ttsEnabled ? 'text-[#3daee9]' : 'text-[color:var(--muted-text)]'}`}
             >
               <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
                 {ttsEnabled ? (
@@ -813,14 +817,14 @@ function ToolCallView({ call }: { call: ToolCallEntry }) {
         aria-expanded={open}
         aria-controls={resultId}
         aria-label={`Toggle ${call.name} details`}
-        className="flex w-full items-center gap-2 px-2.5 py-1.5 text-left text-[12px] text-[color:var(--ui-gray)] hover:bg-white/[0.03]"
+        className="flex min-h-9 w-full items-center gap-2 px-2.5 py-1.5 text-left text-xs text-[color:var(--ui-gray)] transition-colors hover:bg-white/[0.03]"
       >
         <span className="text-[color:var(--cosmic-violet)]">⏵</span>
         <span className="text-[color:var(--polar-blue)]">{call.name}</span>
         <span className="truncate text-[color:var(--muted-text)]">
           {summarizeArgs(call.arguments)}
         </span>
-        <span className="ml-auto text-[10px] uppercase tracking-wider text-[color:var(--muted-text)]">
+        <span className="ml-auto shrink-0 text-[11px] uppercase tracking-wider text-[color:var(--muted-text)]">
           {call.result ? 'done' : 'running'}
         </span>
       </button>
@@ -831,7 +835,7 @@ function ToolCallView({ call }: { call: ToolCallEntry }) {
           aria-label={`${call.name} result`}
           aria-hidden={!open}
           hidden={!open}
-          className="max-h-48 overflow-auto border-t border-[color:var(--subtle-gray)] bg-black/40 px-2.5 py-2 text-[11px] text-[color:var(--ui-gray)]"
+          className="max-h-48 overflow-auto border-t border-[color:var(--subtle-gray)] bg-black/40 px-2.5 py-2 text-xs text-[color:var(--ui-gray)]"
         >
           {call.result}
         </pre>

@@ -42,6 +42,7 @@ export default async function BlogPage() {
         ])}
       />
       <ContentPage
+        current="/blog"
         eyebrow="Writing"
         title="Blog"
         lead="Notes on full-stack engineering, Next.js, and building with AI."
@@ -58,10 +59,10 @@ export default async function BlogPage() {
                   <p className="font-mono text-xs text-[color:var(--muted-text)]">
                     {formatDate(post.date)}
                   </p>
-                  <h2 className="mt-1 text-xl font-semibold text-[color:var(--ghost-white)] group-hover:text-[color:var(--polar-blue)]">
+                  <h2 className="mt-1 text-balance text-xl font-semibold text-[color:var(--ghost-white)] transition-colors group-hover:text-[color:var(--polar-blue)]">
                     {post.title}
                   </h2>
-                  <p className="mt-1 leading-relaxed text-[color:var(--ui-gray)]">
+                  <p className="mt-1 max-w-[38rem] text-pretty leading-relaxed text-[color:var(--ui-gray)]">
                     {post.description}
                   </p>
                 </Link>

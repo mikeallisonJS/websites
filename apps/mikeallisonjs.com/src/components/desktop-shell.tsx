@@ -29,15 +29,17 @@ export function DesktopShell({
     setYearsExperience(new Date().getFullYear() - CAREER_START_YEAR)
   }, [])
 
+  const [hashApplied, setHashApplied] = useState(false)
   useEffect(() => {
     const hash = window.location.hash.slice(1) as Section
     if (ALL.includes(hash)) setActive(hash)
+    setHashApplied(true)
   }, [])
 
   useEffect(() => {
-    if (mode === 'focused')
+    if (hashApplied && mode === 'focused')
       history.replaceState(null, '', active === 'agent' ? '/' : `#${active}`)
-  }, [mode, active])
+  }, [hashApplied, mode, active])
 
   const navigate = useCallback(
     (s: Section) => {
@@ -57,19 +59,36 @@ export function DesktopShell({
 
   return (
     <>
-      <div
-        className={`breeze-wallpaper flex flex-col pt-[42px] ${
+      <KdePanel
+        mode={mode}
+        active={active}
+        onModeChange={setMode}
+        onNavigate={navigate}
+      />
+
+      <main
+        data-mode={mode}
+        className={`group/shell breeze-wallpaper flex flex-col pt-[42px] ${
           mode === 'focused' ? 'h-dvh overflow-hidden' : 'min-h-dvh'
         }`}
       >
         {mode === 'scroll' ? (
-          <div className="flex flex-1 flex-col gap-3 px-5 pt-3 pb-5 md:px-10 md:pb-3 lg:px-16">
-            <div id="agent">{agent}</div>
-            <div id="portfolio">{portfolio}</div>
-            <div id="contact">{contact}</div>
+          <div className="flex flex-1 flex-col gap-4 px-3 pt-3 pb-2 sm:px-5 md:px-10 lg:px-16">
+            <div
+              id="agent"
+              className="flex h-[min(70dvh,44rem)] min-h-[26rem] scroll-mt-14 flex-col"
+            >
+              {agent}
+            </div>
+            <div id="portfolio" className="scroll-mt-14">
+              {portfolio}
+            </div>
+            <div id="contact" className="scroll-mt-14">
+              {contact}
+            </div>
           </div>
         ) : (
-          <div className="relative flex min-h-0 flex-1 flex-col px-5 pb-5 pt-3 md:px-10 md:pb-0 lg:px-16">
+          <div className="relative flex min-h-0 flex-1 flex-col px-3 pt-3 sm:px-5 md:px-10 lg:px-16">
             <div
               className={`flex min-h-0 flex-1 flex-col ${active === 'agent' ? '' : 'invisible pointer-events-none'}`}
               aria-hidden={active !== 'agent'}
@@ -80,7 +99,7 @@ export function DesktopShell({
               {active !== 'agent' && (
                 <motion.div
                   key={active}
-                  className="absolute inset-0 flex min-h-0 flex-1 flex-col px-5 pb-5 pt-3 md:px-10 md:pb-0 lg:px-16"
+                  className="absolute inset-0 flex min-h-0 flex-1 flex-col px-3 pt-3 sm:px-5 md:px-10 lg:px-16"
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
@@ -93,19 +112,12 @@ export function DesktopShell({
           </div>
         )}
 
-        <p className="mx-auto hidden max-w-3xl shrink-0 pb-4 pt-3 text-center font-medium leading-snug text-[#eff0f1] md:block md:max-w-none md:whitespace-nowrap md:text-[clamp(1.125rem,2.34vw,1.875rem)]">
+        <p className="mx-auto max-w-md shrink-0 text-balance px-5 pb-3 pt-2.5 text-center text-[15px] font-medium leading-snug text-[#eff0f1] sm:max-w-xl sm:text-lg md:max-w-none md:whitespace-nowrap md:px-0 md:pb-4 md:pt-3 md:text-[clamp(1.125rem,2.34vw,1.875rem)]">
           Over <span className="text-[#3daee9]">{yearsExperience} years</span>{' '}
           designing cutting-edge software for global, industry-leading
           businesses.
         </p>
-      </div>
-
-      <KdePanel
-        mode={mode}
-        active={active}
-        onModeChange={setMode}
-        onNavigate={navigate}
-      />
+      </main>
     </>
   )
 }

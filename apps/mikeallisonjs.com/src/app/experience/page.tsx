@@ -35,6 +35,7 @@ export default async function ExperiencePage() {
         ])}
       />
       <ContentPage
+        current="/experience"
         eyebrow="Career"
         title="Experience"
         lead="Roles and employers across 25+ years building software."
@@ -47,7 +48,7 @@ export default async function ExperiencePage() {
                 className="group flex flex-col gap-1 rounded-xl border border-[color:var(--subtle-gray)] bg-[color:var(--code-canvas)] p-5 transition-colors hover:border-[color:var(--polar-blue)]/40 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
               >
                 <div>
-                  <h2 className="text-lg font-semibold text-[color:var(--ghost-white)] group-hover:text-[color:var(--polar-blue)]">
+                  <h2 className="text-lg font-semibold text-[color:var(--ghost-white)] transition-colors group-hover:text-[color:var(--polar-blue)]">
                     {job.company}
                   </h2>
                   <p className="text-sm text-[color:var(--ui-gray)]">

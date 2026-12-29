@@ -36,7 +36,11 @@ function Clock() {
     const id = setInterval(tick, 1000)
     return () => clearInterval(id)
   }, [])
-  return <span className="font-mono text-xs text-[#7f8c8d]">{time}</span>
+  return (
+    <span className="whitespace-nowrap font-mono text-xs tabular-nums text-[#7f8c8d] max-[379px]:hidden">
+      {time}
+    </span>
+  )
 }
 
 export function KdePanel({
@@ -51,13 +55,14 @@ export function KdePanel({
   onNavigate: (s: Section) => void
 }) {
   return (
-    <div
-      className="fixed left-0 right-0 top-0 z-50 flex h-[42px] shrink-0 items-center gap-0.5 px-2"
-      style={{ background: '#1b1e20', borderBottom: '1px solid #2d3136' }}
+    <nav
+      aria-label="Desktop"
+      className="fixed left-0 right-0 top-0 z-50 flex h-[42px] shrink-0 items-center gap-0.5 border-b border-[#2d3136] bg-[#1b1e20] px-2"
     >
       <button
+        type="button"
         onClick={() => onNavigate('agent')}
-        className="flex items-center px-1 text-sm font-semibold tracking-tight"
+        className="flex h-9 items-center rounded px-1 text-sm font-semibold tracking-tight transition-colors hover:bg-white/[0.06] sm:text-base"
       >
         <span style={{ color: '#8dd6ff' }}>mikeallison</span>
         <span style={{ color: '#5fed83' }}>JS</span>
@@ -70,33 +75,39 @@ export function KdePanel({
         return (
           <button
             key={id}
+            type="button"
             onClick={() => onNavigate(id)}
-            className={`flex h-8 items-center gap-1.5 rounded px-2.5 text-xs transition-colors ${
+            aria-label={label}
+            aria-current={isActive ? 'page' : undefined}
+            className={`flex h-9 min-w-9 items-center justify-center gap-1.5 rounded px-2.5 text-xs transition-colors sm:h-8 ${
               isActive
-                ? 'bg-white/[0.1] text-[#eff0f1]'
-                : 'text-[#eff0f1] hover:bg-white/[0.06]'
+                ? 'bg-white/[0.12] text-[#eff0f1]'
+                : 'text-[#bdc3c7] hover:bg-white/[0.06] hover:text-[#eff0f1]'
             }`}
           >
-            <Icon
-              size={14}
-              className={`shrink-0 ${isActive ? 'text-[#3daee9]' : 'text-[#3daee9]'}`}
-            />
+            <Icon size={15} className="shrink-0 text-[#3daee9]" />
             <span className="hidden sm:inline">{label}</span>
           </button>
         )
       })}
 
-      <div className="ml-auto flex items-center gap-2 pr-1">
+      <div className="ml-auto flex items-center gap-1.5 pr-1">
         <button
+          type="button"
           onClick={() =>
             onModeChange(mode === 'focused' ? 'scroll' : 'focused')
+          }
+          aria-label={
+            mode === 'focused'
+              ? 'Switch to scroll view'
+              : 'Switch to focused view'
           }
           title={
             mode === 'focused'
               ? 'Switch to scroll view'
               : 'Switch to focused view'
           }
-          className="flex h-7 w-7 items-center justify-center rounded text-[#7f8c8d] transition-colors hover:bg-white/[0.06] hover:text-[#eff0f1]"
+          className="flex h-8 w-8 items-center justify-center rounded text-[#9aa4a5] transition-colors hover:bg-white/[0.06] hover:text-[#eff0f1]"
         >
           {mode === 'focused' ? (
             <IconLayoutList size={15} />
@@ -111,13 +122,13 @@ export function KdePanel({
           href="https://github.com/mikeallisonJS"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-[#3d4248] transition-colors hover:text-[#7f8c8d]"
+          className="flex h-8 w-8 items-center justify-center rounded text-[#9aa4a5] transition-colors hover:bg-white/[0.06] hover:text-[#eff0f1]"
           aria-label="GitHub"
         >
-          <IconBrandGithub size={15} />
+          <IconBrandGithub size={16} />
         </a>
         <Clock />
       </div>
-    </div>
+    </nav>
   )
 }

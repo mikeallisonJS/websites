@@ -48,12 +48,13 @@ export default function AboutPage() {
       <JsonLd data={[personSchema(), websiteSchema(), profilePageSchema()]} />
       <JsonLd data={faqSchema} />
       <ContentPage
+        current="/about"
         eyebrow="About"
         title="Mike Allison"
         lead={`${site.jobTitle} · ${site.location}`}
       >
-        <div className="text-[15px] leading-relaxed text-[color:var(--ui-gray)] md:text-base">
-          <p className="my-4">
+        <div className="text-[15px] leading-relaxed text-[color:var(--ui-gray)] md:text-[17px] md:leading-[1.7]">
+          <p className="my-4 max-w-[38rem] text-pretty">
             I&apos;m a web application architect and lead developer with{' '}
             <strong className="font-semibold text-[color:var(--faded-silver)]">
               25+ years
@@ -62,7 +63,7 @@ export default function AboutPage() {
             architecture, framework and API design, single-page applications,
             dynamic content rendering, and performance optimization.
           </p>
-          <p className="my-4">
+          <p className="my-4 max-w-[38rem] text-pretty">
             My career spans EdTech, healthcare, contract management, global
             non-profits, and music software, with deep operational experience on
             AWS, Vercel, and Terraform. Most recently I&apos;ve focused on
@@ -93,7 +94,7 @@ export default function AboutPage() {
                 <dt className="font-semibold text-[color:var(--faded-silver)]">
                   {f.q}
                 </dt>
-                <dd className="mt-1 leading-relaxed text-[color:var(--ui-gray)]">
+                <dd className="mt-1 max-w-[38rem] text-pretty text-[color:var(--ui-gray)]">
                   {f.a}
                 </dd>
               </div>
@@ -103,13 +104,13 @@ export default function AboutPage() {
           <div className="mt-10 flex flex-wrap gap-3 font-mono text-sm">
             <Link
               href="/resume"
-              className="rounded-md border border-[color:var(--subtle-gray)] px-4 py-2 text-[color:var(--polar-blue)] transition-colors hover:border-[color:var(--polar-blue)]/50"
+              className="rounded-md border border-[color:var(--subtle-gray)] px-4 py-2 text-[color:var(--polar-blue)] transition-colors hover:border-[color:var(--polar-blue)]/50 hover:bg-white/[0.04]"
             >
               Read the full resume →
             </Link>
             <Link
               href="/projects"
-              className="rounded-md border border-[color:var(--subtle-gray)] px-4 py-2 text-[color:var(--polar-blue)] transition-colors hover:border-[color:var(--polar-blue)]/50"
+              className="rounded-md border border-[color:var(--subtle-gray)] px-4 py-2 text-[color:var(--polar-blue)] transition-colors hover:border-[color:var(--polar-blue)]/50 hover:bg-white/[0.04]"
             >
               See projects →
             </Link>

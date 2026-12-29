@@ -13,7 +13,7 @@ function html(text: string) {
 describe('renderInline', () => {
   it('keeps plain text around tokens', () => {
     expect(html('a `b` c')).toBe(
-      '<span>a </span><code class="rounded bg-[#1b1e20] px-[5px] py-0.5 font-mono text-[0.85em] text-[color:var(--neon-green)]">b</code><span> c</span>'
+      '<span>a </span><code class="rounded bg-[#1b1e20] px-[5px] py-0.5 font-mono text-[0.85em] text-[color:var(--neon-green)] [box-decoration-break:clone]">b</code><span> c</span>'
     )
   })
 
@@ -25,9 +25,15 @@ describe('renderInline', () => {
 
   it('renders markdown links, external ones in a new tab', () => {
     expect(html('[Docs](/docs)')).toContain('href="/docs"')
+    expect(html('the [homepage](/) knows')).toContain('href="/"')
     const external = html('[Site](https://example.com)')
     expect(external).toContain('target="_blank"')
     expect(external).toContain('>Site</a>')
+  })
+
+  it('leaves a markdown link with nothing after its scheme as text', () => {
+    expect(html('[site](https://)')).not.toContain('<a')
+    expect(html('[mail](mailto:)')).not.toContain('<a')
   })
 
   it('links bare urls and emails', () => {
