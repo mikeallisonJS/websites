@@ -101,7 +101,7 @@ const LINK_CLASSES =
 
 function renderInline(text: string): React.ReactNode[] {
   const parts = text.split(
-    /(`[^`]+`|\*\*[^*]+\*\*|\*(?!\*)[^*]+\*(?!\*)|_[^_]+_|\[[^\]]+\]\((?:https?:\/\/|mailto:|\/)[^)\s]*\)|https?:\/\/[^\s)>\]]+|[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g
+    /(`[^`]+`|\*\*[^*]+\*\*|\*(?!\*)[^*]+\*(?!\*)|_[^_]+_|\[[^\]]+\]\((?:(?:https?:\/\/|mailto:)[^)\s]+|\/[^)\s]*)\)|https?:\/\/[^\s)>\]]+|[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g
   )
   return parts.map((part, i) => {
     const key = `${i}:${part.slice(0, 16)}`
@@ -127,7 +127,7 @@ function renderInline(text: string): React.ReactNode[] {
         </em>
       )
     const mdLink = part.match(
-      /^\[([^\]]+)\]\(((?:https?:\/\/|mailto:|\/)[^)\s]*)\)$/
+      /^\[([^\]]+)\]\(((?:https?:\/\/|mailto:)[^)\s]+|\/[^)\s]*)\)$/
     )
     if (mdLink) {
       const label = mdLink[1] ?? ''

@@ -98,7 +98,7 @@ export default async function ProjectPage({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Visit the ${project.title} site (opens in a new tab)`}
-              className="inline-flex items-center gap-2 rounded-md bg-[color:var(--spring-green)] px-4 py-2 font-medium text-white transition-[filter] hover:brightness-110"
+              className="inline-flex items-center gap-2 rounded-md bg-[color:var(--spring-green)] px-4 py-2 font-medium text-white transition-colors hover:bg-[#077a27]"
             >
               <IconExternalLink size={16} /> Visit site
             </Link>

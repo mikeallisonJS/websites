@@ -31,6 +31,11 @@ describe('renderInline', () => {
     expect(external).toContain('>Site</a>')
   })
 
+  it('leaves a markdown link with nothing after its scheme as text', () => {
+    expect(html('[site](https://)')).not.toContain('<a')
+    expect(html('[mail](mailto:)')).not.toContain('<a')
+  })
+
   it('links bare urls and emails', () => {
     expect(html('see https://example.com now')).toContain(
       'href="https://example.com"'

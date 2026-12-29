@@ -88,7 +88,7 @@ function ProjectLinks({ project }: { project: ProjectData }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Visit the ${project.title} site (opens in a new tab)`}
-          className="inline-flex min-h-10 items-center gap-1.5 rounded-md bg-[color:var(--spring-green)] px-4 py-2 font-mono text-xs font-medium text-white shadow-[0_0_20px_-4px_rgba(8,135,43,0.6)] transition-[filter] hover:brightness-110"
+          className="inline-flex min-h-10 items-center gap-1.5 rounded-md bg-[color:var(--spring-green)] px-4 py-2 font-mono text-xs font-medium text-white shadow-[0_0_20px_-4px_rgba(8,135,43,0.6)] transition-colors hover:bg-[#077a27]"
         >
           <IconExternalLink size={14} />
           visit

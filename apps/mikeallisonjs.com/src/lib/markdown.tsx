@@ -12,7 +12,7 @@ const INLINE_TOKENS = {
   emphasisStar: '\\*(?!\\*)(?<emphasisStar>[^*]+)\\*(?!\\*)',
   emphasisUnderscore: '_(?<emphasisUnderscore>[^_]+)_',
   markdownLink:
-    '\\[(?<label>[^\\]]+)\\]\\((?<href>(?:https?:\\/\\/|mailto:|\\/)[^)\\s]*)\\)',
+    '\\[(?<label>[^\\]]+)\\]\\((?<href>(?:https?:\\/\\/|mailto:)[^)\\s]+|\\/[^)\\s]*)\\)',
   url: '(?<url>https?:\\/\\/[^\\s)>\\]]+)',
   email: `(?<email>${EMAIL})`
 }
