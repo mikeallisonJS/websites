@@ -25,8 +25,8 @@ export default function Page() {
           portfolio={
             <BrowserWindow
               title="Portfolio"
-              url="mikeallisonjs.com/portfolio"
-              contentClassName="max-h-[70vh] overflow-y-auto"
+              url="mikeallisonjs.com/#portfolio"
+              contentClassName="overscroll-contain group-data-[mode=focused]/shell:min-h-0 group-data-[mode=focused]/shell:flex-1 group-data-[mode=focused]/shell:overflow-y-auto"
             >
               <div className="pb-10 pt-5 md:pb-14 md:pt-7">
                 <Portfolio />
@@ -66,17 +66,17 @@ function ContactSection() {
         <h2 className="text-balance text-4xl font-semibold tracking-tight text-[#eff0f1] sm:text-5xl md:text-6xl">
           Have a project in mind?
         </h2>
-        <p className="max-w-2xl text-base leading-relaxed text-[#7f8c8d] md:text-lg">
+        <p className="max-w-2xl text-base leading-relaxed text-[#9aa4a5] md:text-lg">
           Shoot me an email — I respond to every serious inquiry.
         </p>
 
         <Link
           href="mailto:dj.mikeallison@gmail.com"
-          className="group mt-4 flex w-full max-w-2xl items-center justify-between gap-4 rounded-[6px] border border-[#3d4248] bg-[#1b1e20] px-5 py-6 font-mono text-[clamp(0.75rem,2vw,1.5rem)] transition-colors hover:border-[#3daee9]/50 hover:bg-[#1e2326] sm:px-7 sm:py-8"
+          className="group mt-4 flex w-full max-w-2xl items-center justify-between gap-3 rounded-[6px] border border-[#3d4248] bg-[#1b1e20] px-4 py-6 font-mono text-[clamp(0.8125rem,3.6vw,1.5rem)] transition-colors hover:border-[#3daee9]/50 hover:bg-[#1e2326] sm:gap-4 sm:px-7 sm:py-8"
         >
-          <span className="flex min-w-0 items-center gap-3">
+          <span className="flex min-w-0 items-center gap-2 sm:gap-3">
             <span className="text-[color:var(--neon-green)]">$</span>
-            <span className="text-[#7f8c8d]">mailto</span>
+            <span className="hidden text-[#9aa4a5] sm:inline">mailto</span>
             <span className="truncate text-[#3daee9] underline-offset-4 group-hover:underline">
               dj.mikeallison@gmail.com
             </span>
@@ -92,7 +92,7 @@ function ContactSection() {
             href="https://github.com/mikeallisonJS"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-md border border-[#3d4248] bg-white/[0.03] px-4 py-2 font-mono text-xs text-[#3daee9] transition-colors hover:border-[#3daee9]/50"
+            className="inline-flex min-h-10 items-center gap-2 rounded-md border border-[#3d4248] bg-white/[0.03] px-4 py-2 font-mono text-xs text-[#3daee9] transition-colors hover:border-[#3daee9]/50 hover:bg-white/[0.06]"
           >
             <IconBrandGithub size={16} />
             github

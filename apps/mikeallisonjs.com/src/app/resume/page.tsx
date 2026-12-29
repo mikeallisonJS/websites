@@ -33,6 +33,7 @@ export default async function ResumePage() {
         ])}
       />
       <ContentPage
+        current="/resume"
         eyebrow={resume.name}
         title="Resume"
         lead={resume.focus ?? resume.title}

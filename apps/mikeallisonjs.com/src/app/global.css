@@ -7,9 +7,14 @@
 @import '../../../../packages/ui/src/styles/globals.css';
 @import '../../../../packages/shared-react-components/globals.css';
 
-@media (prefers-color-scheme: dark) {
+html {
+  color-scheme: dark;
+  scrollbar-color: #3d4248 transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
   html {
-    color-scheme: dark;
+    scroll-behavior: smooth;
   }
 }
 
@@ -25,7 +30,7 @@
   --ghost-white: #ffffff;
   --faded-silver: #f0f6fc;
   --ui-gray: #9198a1;
-  --muted-text: #7c8980;
+  --muted-text: #909b93;
 
   --polar-blue: #8dd6ff;
   --spring-green: #08872b;
@@ -97,6 +102,39 @@ code,
 pre,
 .font-mono {
   font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid #3daee9;
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: #3daee9;
+    color: var(--deep-space);
+  }
+
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+    color: #111;
+  }
+  .print-hidden {
+    display: none;
+  }
+  .print-page,
+  .print-page * {
+    background: transparent;
+    border-color: #bbb;
+    color: #111;
+  }
 }
 
 /* Blinking terminal cursor */
@@ -178,4 +216,10 @@ pre,
     transparent 0
   );
   background-size: 24px 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-blink {
+    animation: none;
+  }
 }

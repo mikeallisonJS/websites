@@ -56,6 +56,7 @@ export default async function ExperienceDetailPage({
         ])}
       />
       <ContentPage
+        current="/experience"
         breadcrumb={{ href: '/experience', label: 'All experience' }}
         eyebrow={meta}
         title={job.company}

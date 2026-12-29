@@ -66,6 +66,7 @@ export default async function BlogPostPage({
         ])}
       />
       <ContentPage
+        current="/blog"
         breadcrumb={{ href: '/blog', label: 'All posts' }}
         eyebrow={formatDate(post.date)}
         title={post.title}

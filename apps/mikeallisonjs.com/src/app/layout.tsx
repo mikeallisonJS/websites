@@ -77,11 +77,7 @@ export default function RootLayout({
     <CSPostHogProvider>
       <html
         lang="en"
-        className={cn(
-          'dark scroll-smooth',
-          monaSans.variable,
-          jetBrainsMono.variable
-        )}
+        className={cn('dark', monaSans.variable, jetBrainsMono.variable)}
       >
         <body>{children}</body>
       </html>

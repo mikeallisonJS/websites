@@ -12,7 +12,7 @@ const INLINE_TOKENS = {
   emphasisStar: '\\*(?!\\*)(?<emphasisStar>[^*]+)\\*(?!\\*)',
   emphasisUnderscore: '_(?<emphasisUnderscore>[^_]+)_',
   markdownLink:
-    '\\[(?<label>[^\\]]+)\\]\\((?<href>(?:https?:\\/\\/|mailto:|\\/)[^)\\s]+)\\)',
+    '\\[(?<label>[^\\]]+)\\]\\((?<href>(?:https?:\\/\\/|mailto:|\\/)[^)\\s]*)\\)',
   url: '(?<url>https?:\\/\\/[^\\s)>\\]]+)',
   email: `(?<email>${EMAIL})`
 }
@@ -53,7 +53,7 @@ function renderToken(
     return (
       <code
         key={key}
-        className="rounded bg-[#1b1e20] px-[5px] py-0.5 font-mono text-[0.85em] text-[color:var(--neon-green)]"
+        className="rounded bg-[#1b1e20] px-[5px] py-0.5 font-mono text-[0.85em] text-[color:var(--neon-green)] [box-decoration-break:clone]"
       >
         {groups.code}
       </code>
@@ -112,8 +112,8 @@ function renderToken(
 }
 
 const HEADING_CLASSES: Record<number, string> = {
-  1: 'mt-10 mb-4 text-3xl font-bold tracking-tight text-[color:var(--ghost-white)] first:mt-0',
-  2: 'mt-10 mb-3 text-2xl font-semibold tracking-tight text-[color:var(--ghost-white)] first:mt-0',
+  1: 'mt-10 mb-4 text-balance text-3xl font-bold tracking-tight text-[color:var(--ghost-white)] first:mt-0',
+  2: 'mt-10 mb-3 text-balance text-2xl font-semibold tracking-tight text-[color:var(--ghost-white)] first:mt-0',
   3: 'mt-8 mb-2 text-lg font-semibold text-[color:var(--faded-silver)] first:mt-0',
   4: 'mt-6 mb-1 text-base font-semibold text-[color:var(--faded-silver)] first:mt-0',
   5: 'mt-4 mb-1 text-sm font-semibold uppercase tracking-wider text-[color:var(--ui-gray)] first:mt-0',
@@ -175,7 +175,7 @@ export function Markdown({
       out.push(
         <blockquote
           key={key++}
-          className="my-6 border-l-2 border-[color:var(--polar-blue)] pl-4 italic text-[color:var(--ui-gray)]"
+          className="my-6 max-w-[68ch] border-l-2 border-[color:var(--polar-blue)] pl-4 italic text-[color:var(--ui-gray)]"
         >
           {renderInline(quote.join(' '), `q${key}`)}
         </blockquote>
@@ -207,10 +207,13 @@ export function Markdown({
         break
       }
       out.push(
-        <ul key={key++} className="my-4 space-y-2 text-[color:var(--ui-gray)]">
+        <ul
+          key={key++}
+          className="my-4 max-w-[68ch] space-y-2 text-[color:var(--ui-gray)]"
+        >
           {items.map((item, idx) => (
-            <li key={idx} className="flex gap-2.5 leading-relaxed">
-              <span className="mt-[0.55em] h-1 w-1 shrink-0 rounded-full bg-[color:var(--polar-blue)]" />
+            <li key={idx} className="flex gap-2.5">
+              <span className="mt-[calc((1lh-0.25rem)/2)] h-1 w-1 shrink-0 rounded-full bg-[color:var(--polar-blue)]" />
               <span>{renderInline(item, `li${key}:${idx}`)}</span>
             </li>
           ))}
@@ -236,12 +239,16 @@ export function Markdown({
     out.push(
       <p
         key={key++}
-        className="my-4 leading-relaxed text-[color:var(--ui-gray)]"
+        className="my-4 max-w-[68ch] text-pretty text-[color:var(--ui-gray)]"
       >
         {renderInline(para.join(' '), `p${key}`)}
       </p>
     )
   }
 
-  return <div className="text-[15px] md:text-base">{out}</div>
+  return (
+    <div className="text-[15px] leading-relaxed md:text-base md:leading-[1.7]">
+      {out}
+    </div>
+  )
 }

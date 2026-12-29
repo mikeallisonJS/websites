@@ -11,10 +11,13 @@ import { buildYear, nav, site } from '@/lib/site'
 export async function SiteFooter() {
   const year = await buildYear()
   return (
-    <footer className="border-t border-[color:var(--subtle-gray)] bg-[color:var(--deep-space)]">
-      <div className="mx-auto flex max-w-5xl flex-col gap-8 px-6 py-12 md:flex-row md:items-start md:justify-between">
+    <footer className="print-hidden border-t border-[color:var(--subtle-gray)] bg-[color:var(--deep-space)]">
+      <div className="mx-auto flex max-w-3xl flex-col gap-8 px-6 py-12 sm:flex-row sm:items-start sm:justify-between">
         <div className="max-w-sm">
-          <Link href="/" className="text-lg font-semibold tracking-tight">
+          <Link
+            href="/"
+            className="text-lg font-semibold tracking-tight transition-opacity hover:opacity-80"
+          >
             <span className="text-[color:var(--polar-blue)]">mikeallison</span>
             <span className="text-[color:var(--neon-green)]">JS</span>
           </Link>
@@ -25,31 +28,31 @@ export async function SiteFooter() {
 
         <nav
           aria-label="Footer"
-          className="flex flex-col gap-2 text-sm font-mono"
+          className="-my-1.5 flex flex-col text-sm font-mono"
         >
           {nav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="text-[color:var(--ui-gray)] transition-colors hover:text-[color:var(--polar-blue)]"
+              className="py-1.5 text-[color:var(--ui-gray)] transition-colors hover:text-[color:var(--polar-blue)]"
             >
               {item.label}
             </Link>
           ))}
         </nav>
 
-        <div className="flex flex-col gap-2 text-sm font-mono">
+        <div className="-my-1.5 flex flex-col text-sm font-mono">
           <Link
             href={site.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 text-[color:var(--ui-gray)] transition-colors hover:text-[color:var(--polar-blue)]"
+            className="flex items-center gap-2 py-1.5 text-[color:var(--ui-gray)] transition-colors hover:text-[color:var(--polar-blue)]"
           >
             <IconBrandGithub size={16} /> GitHub
           </Link>
           <Link
             href={`mailto:${site.email}`}
-            className="flex items-center gap-2 text-[color:var(--ui-gray)] transition-colors hover:text-[color:var(--polar-blue)]"
+            className="flex items-center gap-2 py-1.5 text-[color:var(--ui-gray)] transition-colors hover:text-[color:var(--polar-blue)]"
           >
             <IconMail size={16} /> Email
           </Link>
@@ -57,7 +60,7 @@ export async function SiteFooter() {
       </div>
 
       <div className="border-t border-[color:var(--subtle-gray)]">
-        <p className="mx-auto max-w-5xl px-6 py-5 text-xs text-[color:var(--muted-text)]">
+        <p className="mx-auto max-w-3xl px-6 py-5 text-xs text-[color:var(--muted-text)]">
           © {year} {site.author}. Built with Next.js.
         </p>
       </div>
