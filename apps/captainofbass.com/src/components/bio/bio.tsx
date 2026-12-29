@@ -7,7 +7,7 @@ import { GlassContainer } from '../glassContainer'
 export default function Bio() {
   const path = usePathname()
   return (
-    <GlassContainer className="max-w-3xl">
+    <GlassContainer className="max-w-2xl">
       {path === '/epk' && (
         <h2 className="mb-3 text-2xl font-semibold tracking-tight">Bio</h2>
       )}

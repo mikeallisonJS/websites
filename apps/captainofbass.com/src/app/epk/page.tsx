@@ -21,7 +21,7 @@ export default function Epk() {
     <PageContainer className="gap-4">
       <h1 className="sr-only">Electronic Press Kit</h1>
       <Bio />
-      <GlassContainer className="max-w-3xl">
+      <GlassContainer className="max-w-2xl">
         <h2 className="mb-3 text-2xl font-semibold tracking-tight">
           Testimonials
         </h2>
@@ -36,7 +36,7 @@ export default function Epk() {
           ))}
         </div>
       </GlassContainer>
-      <GlassContainer className="max-w-3xl">
+      <GlassContainer className="max-w-2xl">
         <h2 className="mb-3 text-2xl font-semibold tracking-tight">Media</h2>
         <div>
           <Link href="/assets/captain-media.zip" className="prose-link">
@@ -52,7 +52,7 @@ export default function Epk() {
           </Link>
         </div>
       </GlassContainer>
-      <GlassContainer className="max-w-3xl">
+      <GlassContainer className="max-w-2xl">
         <h2 className="mb-3 text-2xl font-semibold tracking-tight">
           Inquiries
         </h2>
