@@ -72,7 +72,7 @@ export default async function ProjectPage({
         </div>
 
         {project.details && (
-          <p className="my-4 max-w-[68ch] text-pretty text-[15px] leading-relaxed text-[color:var(--ui-gray)] md:text-base md:leading-[1.7]">
+          <p className="my-4 max-w-[38rem] text-pretty text-[15px] leading-relaxed text-[color:var(--ui-gray)] md:text-[17px] md:leading-[1.7]">
             {project.details}
           </p>
         )}

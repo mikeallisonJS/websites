@@ -53,8 +53,8 @@ export default function AboutPage() {
         title="Mike Allison"
         lead={`${site.jobTitle} · ${site.location}`}
       >
-        <div className="text-[15px] leading-relaxed text-[color:var(--ui-gray)] md:text-base md:leading-[1.7]">
-          <p className="my-4 max-w-[68ch] text-pretty">
+        <div className="text-[15px] leading-relaxed text-[color:var(--ui-gray)] md:text-[17px] md:leading-[1.7]">
+          <p className="my-4 max-w-[38rem] text-pretty">
             I&apos;m a web application architect and lead developer with{' '}
             <strong className="font-semibold text-[color:var(--faded-silver)]">
               25+ years
@@ -63,7 +63,7 @@ export default function AboutPage() {
             architecture, framework and API design, single-page applications,
             dynamic content rendering, and performance optimization.
           </p>
-          <p className="my-4 max-w-[68ch] text-pretty">
+          <p className="my-4 max-w-[38rem] text-pretty">
             My career spans EdTech, healthcare, contract management, global
             non-profits, and music software, with deep operational experience on
             AWS, Vercel, and Terraform. Most recently I&apos;ve focused on
@@ -94,7 +94,7 @@ export default function AboutPage() {
                 <dt className="font-semibold text-[color:var(--faded-silver)]">
                   {f.q}
                 </dt>
-                <dd className="mt-1 max-w-[68ch] text-pretty text-[color:var(--ui-gray)]">
+                <dd className="mt-1 max-w-[38rem] text-pretty text-[color:var(--ui-gray)]">
                   {f.a}
                 </dd>
               </div>

@@ -62,7 +62,7 @@ export default async function BlogPage() {
                   <h2 className="mt-1 text-balance text-xl font-semibold text-[color:var(--ghost-white)] transition-colors group-hover:text-[color:var(--polar-blue)]">
                     {post.title}
                   </h2>
-                  <p className="mt-1 max-w-[68ch] text-pretty leading-relaxed text-[color:var(--ui-gray)]">
+                  <p className="mt-1 max-w-[38rem] text-pretty leading-relaxed text-[color:var(--ui-gray)]">
                     {post.description}
                   </p>
                 </Link>

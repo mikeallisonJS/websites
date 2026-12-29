@@ -175,7 +175,7 @@ export function Markdown({
       out.push(
         <blockquote
           key={key++}
-          className="my-6 max-w-[68ch] border-l-2 border-[color:var(--polar-blue)] pl-4 italic text-[color:var(--ui-gray)]"
+          className="my-6 max-w-[38rem] border-l-2 border-[color:var(--polar-blue)] pl-4 italic text-[color:var(--ui-gray)]"
         >
           {renderInline(quote.join(' '), `q${key}`)}
         </blockquote>
@@ -209,7 +209,7 @@ export function Markdown({
       out.push(
         <ul
           key={key++}
-          className="my-4 max-w-[68ch] space-y-2 text-[color:var(--ui-gray)]"
+          className="my-4 max-w-[38rem] space-y-2 text-[color:var(--ui-gray)]"
         >
           {items.map((item, idx) => (
             <li key={idx} className="flex gap-2.5">
@@ -239,7 +239,7 @@ export function Markdown({
     out.push(
       <p
         key={key++}
-        className="my-4 max-w-[68ch] text-pretty text-[color:var(--ui-gray)]"
+        className="my-4 max-w-[38rem] text-pretty text-[color:var(--ui-gray)]"
       >
         {renderInline(para.join(' '), `p${key}`)}
       </p>
@@ -247,7 +247,7 @@ export function Markdown({
   }
 
   return (
-    <div className="text-[15px] leading-relaxed md:text-base md:leading-[1.7]">
+    <div className="text-[15px] leading-relaxed md:text-[17px] md:leading-[1.7]">
       {out}
     </div>
   )
