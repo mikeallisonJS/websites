@@ -34,16 +34,16 @@ export default function Index() {
     <PageContainer>
       <Image
         src="/images/sltdnb-v.svg"
-        alt="logo"
+        alt="SLT DNB"
         id="logo"
         width={565}
         height={645}
-        style={{ margin: 'auto' }}
+        className="mx-auto h-auto max-h-[52svh] w-auto max-w-full"
         priority
       />
-      <div className="mb-5 text-center text-4xl">
+      <h1 className="mt-3 mb-10 text-center text-3xl text-balance sm:text-4xl md:mb-14">
         South Lake Tahoe Drum & Bass
-      </div>
+      </h1>
       <PastEvents images={images} />
     </PageContainer>
   )
