@@ -16,7 +16,7 @@
 a,
 input,
 button {
-  @apply focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-50 dark:focus-visible:ring-neutral-600 dark:focus-visible:ring-offset-neutral-900;
+  @apply focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-50;
 }
 
 html {
@@ -38,18 +38,27 @@ html {
     Noto Color Emoji;
   line-height: 1.5;
   tab-size: 4;
-  scroll-behavior: smooth;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
   font-family: inherit;
   line-height: inherit;
   margin: 0;
-  background: url('/images/captain-1024.webp');
   background-color: rgb(18, 18, 18);
-  background-position-x: 51%;
-  background-position-y: 50%;
-  background-size: cover;
-  background-attachment: fixed;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url('/images/captain-1024.webp') 51% 50% / cover no-repeat;
 }
 
 a {
@@ -57,15 +66,45 @@ a {
   text-decoration: inherit;
 }
 
-.topScroll {
-  background-color: transparent !important;
+::selection {
+  background-color: rgb(23, 23, 23);
+  color: rgb(250, 250, 250);
 }
 
-div.overText {
-  background-color: rgb(202, 202, 202);
-  position: absolute;
-  bottom: 157px;
-  right: 10vw;
-  padding: 40px;
-  width: 390px;
+[data-slot='table-row'] {
+  border-color: rgb(0 0 0 / 0.15);
+}
+
+.prose-link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.prose-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.nav-link {
+  text-underline-offset: 8px;
+}
+
+.nav-link:hover,
+.nav-link[aria-current='page'] {
+  text-decoration: underline;
+}
+
+.row-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.5rem;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  white-space: normal;
+  text-underline-offset: 4px;
+}
+
+.row-link:hover {
+  text-decoration: underline;
 }

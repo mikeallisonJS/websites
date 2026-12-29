@@ -1,12 +1,6 @@
 import { faPlay } from '@fortawesome/free-solid-svg-icons/faPlay'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { ScrollArea } from '@mikeallisonjs/ui/components/scroll-area'
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableRow
-} from '@mikeallisonjs/ui/components/table'
 
 import CoverArt from './cover-art'
 
@@ -25,43 +19,33 @@ export default function Playlist({
 }: PlaylistProps) {
   return (
     <ScrollArea className="h-[50vh] w-full">
-      <Table>
-        <TableBody>
-          {playlist.map((track: Track, index) => (
-            <TableRow key={track.ID}>
-              <TableCell
+      <ul className="divide-y divide-black/15">
+        {playlist.map((track: Track, index) => {
+          const current = currentTrack?.ID === track.ID
+          return (
+            <li key={track.ID}>
+              <button
+                type="button"
                 onClick={() => onPlaylistSelect(index)}
-                className="cursor-pointer py-1"
+                aria-current={current ? 'true' : undefined}
+                className="hover:bg-foreground/5 aria-[current=true]:bg-foreground/10 flex w-full items-center gap-2 rounded px-2 py-1.5 text-left transition-colors"
               >
-                <div className="flex flex-row gap-2 align-middle">
-                  {currentTrack?.ID === track.ID ? (
-                    <FontAwesomeIcon
-                      icon={faPlay}
-                      size="lg"
-                      className="flex w-[36px] py-2 align-middle"
-                    />
-                  ) : (
-                    <div className="h-[36px] w-[36px]" />
-                  )}
-                  <CoverArt
-                    src={track.coverArt}
-                    className="h-[36px] w-[36px]"
-                  />
-
-                  <div className="mx-1 w-[50px] shrink grow">
-                    <div className="w-full overflow-hidden whitespace-nowrap text-sm">
-                      {track.title}
-                    </div>
-                    <div className="w-full overflow-hidden whitespace-nowrap text-xs">
-                      {track.artist}
-                    </div>
-                  </div>
-                </div>
-              </TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
+                <span className="flex size-9 shrink-0 items-center justify-center">
+                  {current && <FontAwesomeIcon icon={faPlay} size="lg" />}
+                </span>
+                <CoverArt
+                  src={track.coverArt}
+                  className="h-[36px] w-[36px] shrink-0"
+                />
+                <span className="mx-1 min-w-0 flex-1">
+                  <span className="block truncate text-sm">{track.title}</span>
+                  <span className="block truncate text-xs">{track.artist}</span>
+                </span>
+              </button>
+            </li>
+          )
+        })}
+      </ul>
     </ScrollArea>
   )
 }

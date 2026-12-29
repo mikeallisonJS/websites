@@ -53,32 +53,22 @@ const images = [
 
 export default function Index() {
   return (
-    <div className="mx-[5vw]">
-      <div className="mt-0 mb-16 flex w-[90vw] flex-col justify-center gap-8">
-        <div
-          className="flex w-full flex-col items-center justify-center"
-          style={{ height: '100vh' }}
-        >
-          <div className="w-full mb-6">
-            <YouTubeVideo videoId="3YIr_vl4Hlc" />
-          </div>
-          <div className="flex w-[100%] justify-center -mt-[15px]">
-            <Image
-              src="/images/cpt-border.png"
-              alt="logo"
-              width={617}
-              height={181}
-              priority
-              style={{
-                maxWidth: '90vw',
-                height: '18vh'
-              }}
-            />
-          </div>
-        </div>
-        <Bio />
-        <PastEvents images={images} />
+    <div className="mx-auto mb-24 flex w-[90vw] flex-col justify-center gap-8">
+      <div className="flex min-h-[calc(100svh-4rem-62px)] w-full flex-col items-center justify-center gap-6 py-6 md:min-h-[calc(100svh-5rem-62px)]">
+        <YouTubeVideo videoId="3YIr_vl4Hlc" />
+        <h1 className="w-full max-w-[min(617px,90vw)]">
+          <Image
+            src="/images/cpt-border.png"
+            alt="Captain"
+            width={617}
+            height={181}
+            priority
+            className="h-auto w-full"
+          />
+        </h1>
       </div>
+      <Bio />
+      <PastEvents images={images} phoneColumns={2} />
     </div>
   )
 }

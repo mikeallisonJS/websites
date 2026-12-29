@@ -26,11 +26,15 @@ type ButtonContainerProps = {
 }
 
 const ButtonContainer = ({ children }: ButtonContainerProps) => (
-  <div className="flex w-full flex-row">{children}</div>
+  <div className="flex w-full flex-row justify-center gap-1">{children}</div>
 )
+
+const TOGGLE =
+  'size-11 md:size-9 hover:bg-foreground/10 hover:text-foreground data-pressed:bg-foreground data-pressed:text-background'
 
 type PlaylistControlProps = {
   className?: string
+  compact?: boolean
   isPlaylistOpen: boolean
   repeatMode: RepeatMode
   shuffled: boolean
@@ -41,6 +45,7 @@ type PlaylistControlProps = {
 }
 export default function PlaylistControl({
   className,
+  compact = false,
   isPlaylistOpen,
   repeatMode,
   shuffled,
@@ -57,8 +62,15 @@ export default function PlaylistControl({
       <ButtonContainer>
         <Toggle
           value="repeat"
+          aria-label={
+            repeatMode === RepeatMode.REPEAT_ONE
+              ? 'Repeat: one track'
+              : repeatMode === RepeatMode.REPEAT_ALL
+                ? 'Repeat: all tracks'
+                : 'Repeat: off'
+          }
           pressed={repeatMode !== RepeatMode.NORMAL}
-          className={'grow-1 m-auto'}
+          className={cn(TOGGLE, compact && 'hidden md:inline-flex')}
           onClick={() => {
             switch (repeatMode) {
               case RepeatMode.NORMAL:
@@ -78,7 +90,8 @@ export default function PlaylistControl({
         </Toggle>
 
         <Toggle
-          className={'grow-1 m-auto'}
+          className={cn(TOGGLE, compact && 'hidden md:inline-flex')}
+          aria-label="Shuffle"
           value="shuffle"
           pressed={shuffled}
           onClick={() => {
@@ -89,7 +102,8 @@ export default function PlaylistControl({
         </Toggle>
 
         <Toggle
-          className={'grow-1 m-auto'}
+          className={TOGGLE}
+          aria-label={isPlaylistOpen ? 'Hide playlist' : 'Show playlist'}
           value="show playlist"
           pressed={isPlaylistOpen}
           onClick={isPlaylistOpen ? onCloseDrawer : onOpenDrawer}

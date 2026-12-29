@@ -2,6 +2,8 @@
 
 import { MusicPlayerProvider, Player, type Track } from './music-player'
 
+import type { ReactNode } from 'react'
+
 export const songs: Track[] = [
   {
     ID: 'idontwanna',
@@ -181,10 +183,10 @@ export const songs: Track[] = [
   }
 ]
 
+export function MusicProvider({ children }: { children: ReactNode }) {
+  return <MusicPlayerProvider playlist={songs}>{children}</MusicPlayerProvider>
+}
+
 export default function Footer() {
-  return (
-    <MusicPlayerProvider playlist={songs}>
-      <Player className="bg-background/55 supports-[backdrop-filter]:bg-background/60 backdrop-blur-sm" />
-    </MusicPlayerProvider>
-  )
+  return <Player className="bg-background/60 backdrop-blur-lg" />
 }

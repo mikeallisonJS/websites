@@ -50,7 +50,9 @@ export default function Controls({
     >
       <Button
         variant="ghost"
-        className={`${isDrawerOpen ? '' : 'hidden md:flex'}`}
+        size="icon"
+        aria-label="Previous track"
+        className={`size-11 ${isDrawerOpen ? '' : 'hidden md:flex'}`}
         onClick={onSkipPrev}
         disabled={disabled}
       >
@@ -58,6 +60,9 @@ export default function Controls({
       </Button>
       <Button
         variant="ghost"
+        size="icon"
+        aria-label={isPlaying ? 'Pause' : 'Play'}
+        className="size-11"
         onClick={isPlaying ? onPause : onPlay}
         disabled={disabled}
       >
@@ -65,9 +70,11 @@ export default function Controls({
       </Button>
       <Button
         variant="ghost"
+        size="icon"
+        aria-label="Next track"
         onClick={onSkipNext}
         disabled={disabled}
-        className={`${isDrawerOpen ? '' : 'hidden md:flex'}`}
+        className={`size-11 ${isDrawerOpen ? '' : 'hidden md:flex'}`}
       >
         <FontAwesomeIcon icon={faStepForward} size="xl" />
       </Button>

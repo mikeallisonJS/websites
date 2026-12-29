@@ -6,8 +6,8 @@ type YouTubeVideoProps = {
 
 export function YouTubeVideo({ videoId }: YouTubeVideoProps) {
   return (
-    <div className="flex w-full justify-center py-8">
-      <div className="aspect-video w-full max-w-3xl">
+    <div className="flex w-full justify-center">
+      <div className="aspect-video w-full max-w-[min(48rem,calc((100svh-24rem)*16/9))]">
         <iframe
           className="h-full w-full rounded-lg shadow-lg"
           src={`https://www.youtube.com/embed/${videoId}`}
