@@ -2,3 +2,6 @@
 *.sh text eol=lf
 .zshrc text eol=lf
 *.lockb binary diff=lockb
+# Impeccable's launchers, stored as upstream stores them: cmd.exe needs CRLF, sh needs LF.
+impeccable.cmd text eol=crlf
+**/skills/impeccable/scripts/impeccable text eol=lf
