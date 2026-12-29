@@ -4,12 +4,13 @@ import { Button } from '@mikeallisonjs/ui/components/button'
 import {
   Sheet,
   SheetContent,
+  SheetTitle,
   SheetTrigger
 } from '@mikeallisonjs/ui/components/sheet'
 import { cn } from '@mikeallisonjs/ui/lib/utils'
 import Image from 'next/image'
 import Link, { type LinkProps } from 'next/link'
-import { useRouter } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { useState } from 'react'
 
 export function MobileNav() {
@@ -19,9 +20,9 @@ export function MobileNav() {
     <Sheet open={open} onOpenChange={setOpen}>
       <Link href="/" className="mx-auto flex items-center md:hidden">
         <Image
-          className="logo"
+          className="logo h-12 w-auto"
           src="/images/cpt-border.png"
-          alt="logo"
+          alt="Captain, home"
           height={64}
           width={218}
           priority
@@ -30,14 +31,14 @@ export function MobileNav() {
       <SheetTrigger asChild>
         <Button
           variant="ghost"
-          className="mr-2 px-0 text-base hover:bg-transparent focus-visible:bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 md:hidden"
+          className="absolute top-1/2 right-0 size-11 -translate-y-1/2 px-0 text-base hover:bg-black/10 md:hidden"
         >
           <svg
             strokeWidth="1.5"
             viewBox="0 0 24 24"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-            className="h-5 w-5"
+            className="size-6"
           >
             <path
               d="M3 5H11"
@@ -64,21 +65,25 @@ export function MobileNav() {
           <span className="sr-only">Toggle Menu</span>
         </Button>
       </SheetTrigger>
-      <SheetContent side="right" className="pr-0">
+      <SheetContent
+        side="right"
+        className="bg-background/85 border-black/15 p-6 backdrop-blur-xl"
+      >
+        <SheetTitle className="sr-only">Menu</SheetTitle>
         <MobileLink
           href="/"
           className="flex items-center"
           onOpenChange={setOpen}
         >
           <Image
-            className="logo"
+            className="logo h-12 w-auto"
             src="/images/cpt-border.png"
-            alt="logo"
+            alt="Captain, home"
             height={64}
             width={218}
           />
         </MobileLink>
-        <div className="flex flex-col gap-2 pt-8">
+        <nav className="flex flex-col pt-4 text-lg tracking-wide">
           <MobileLink href="/" onOpenChange={setOpen}>
             HOME
           </MobileLink>
@@ -88,10 +93,14 @@ export function MobileNav() {
           <MobileLink href="/links" onOpenChange={setOpen}>
             LINKS
           </MobileLink>
-          <Link href="https://captainssounds.com" target="_blank">
+          <Link
+            href="https://captainssounds.com"
+            target="_blank"
+            className="nav-link py-3"
+          >
             STORE
           </Link>
-        </div>
+        </nav>
       </SheetContent>
     </Sheet>
   )
@@ -111,14 +120,16 @@ function MobileLink({
   ...props
 }: MobileLinkProps) {
   const router = useRouter()
+  const current = usePathname() === href.toString()
   return (
     <Link
       href={href}
+      aria-current={current ? 'page' : undefined}
       onClick={() => {
         router.push(href.toString())
         onOpenChange?.(false)
       }}
-      className={cn(className)}
+      className={cn('nav-link py-3', className)}
       {...props}
     >
       {children}

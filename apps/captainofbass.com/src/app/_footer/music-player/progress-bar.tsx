@@ -13,6 +13,8 @@ function secondsToString(seconds: number) {
   return `${minutes}:${mseconds.length < 2 ? '0' : ''}${mseconds}`
 }
 
+export const VISIBLE_RAIL = '[&>div]:before:bg-foreground/20'
+
 type ProgressBarProps = {
   duration: number
   currentTime: number
@@ -28,8 +30,8 @@ export default function ProgressBar({
   const [value, setValue] = useState(currentTime)
   const [isSeeking, setIsSeeking] = useState(false)
 
-  const validDuration =
-    !isNaN(duration) && isFinite(duration) && duration > 0 ? duration : 100
+  const durationKnown = !isNaN(duration) && isFinite(duration) && duration > 0
+  const validDuration = durationKnown ? duration : 100
   const validCurrentTime =
     !isNaN(currentTime) && isFinite(currentTime) && currentTime >= 0
       ? currentTime
@@ -55,10 +57,12 @@ export default function ProgressBar({
 
   return (
     <div className={cn('flex flex-row flex-nowrap items-center', className)}>
-      <div className="mx-1">{secondsToString(validCurrentTime)}</div>
+      <div className="w-10 shrink-0 text-center text-xs tabular-nums">
+        {secondsToString(validCurrentTime)}
+      </div>
       <Slider
-        className="mx-1"
-        aria-labelledby="continuous-slider"
+        className={cn('mx-1', VISIBLE_RAIL)}
+        aria-label="Seek"
         value={[value]}
         onValueChange={handleValueChange}
         onValueCommit={handleValueCommit}
@@ -66,8 +70,10 @@ export default function ProgressBar({
         min={0}
         step={1}
       />
-      <div className="mx-1">
-        {secondsToString(Math.max(0, validDuration - validCurrentTime))}
+      <div className="w-10 shrink-0 text-center text-xs tabular-nums">
+        {durationKnown
+          ? secondsToString(Math.max(0, validDuration - validCurrentTime))
+          : '–:––'}
       </div>
     </div>
   )

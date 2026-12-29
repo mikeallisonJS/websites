@@ -1,11 +1,5 @@
 'use client'
 
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableRow
-} from '@mikeallisonjs/ui/components/table'
 import Image from 'next/image'
 
 import { songs } from '@/app/_footer/footer'
@@ -21,7 +15,9 @@ export type MusicListProps = {
   type: MusicType
 }
 export default function MusicList({ type }: MusicListProps) {
-  const { setCurrentTrackIndex, play } = useMusicPlayerContext((s) => s)
+  const { currentTrack, setCurrentTrackIndex, play } = useMusicPlayerContext(
+    (s) => s
+  )
   const onSelect = (id: string): void => {
     const index = songs.findIndex((song) => song.ID === id)
     setCurrentTrackIndex(index)
@@ -32,30 +28,36 @@ export default function MusicList({ type }: MusicListProps) {
       ? songs.filter((song) => song.artist.includes('Captain'))
       : songs.filter((song) => !song.artist.includes('Captain'))
   return (
-    <GlassContainer>
-      <div className="text-3xl">{type} </div>
-      <Table>
-        <TableBody>
-          {songDisplay.map((song) => (
-            <TableRow
-              key={song.ID}
+    <GlassContainer className="max-w-4xl">
+      <h2 className="mb-3 text-2xl font-semibold tracking-tight">{type}</h2>
+      <ul className="divide-y divide-black/15 text-left text-sm">
+        {songDisplay.map((song) => (
+          <li key={song.ID}>
+            <button
+              type="button"
               onClick={() => onSelect(song.ID)}
-              className="cursor-pointer text-left"
+              aria-current={currentTrack?.ID === song.ID ? 'true' : undefined}
+              className="hover:bg-foreground/5 aria-[current=true]:bg-foreground/10 flex w-full items-center gap-3 rounded px-2 py-2 text-left transition-colors"
             >
-              <TableCell className="w-24">
-                <Image
-                  src={song.coverArt}
-                  alt={song.title}
-                  width={50}
-                  height={50}
-                />
-              </TableCell>
-              <TableCell className="w-80">{song.artist}</TableCell>
-              <TableCell>{song.title}</TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
+              <Image
+                src={song.coverArt}
+                alt=""
+                width={50}
+                height={50}
+                className="size-12 shrink-0 rounded"
+              />
+              <span className="min-w-0 flex-1 md:flex md:items-center md:gap-6">
+                <span className="block truncate font-medium md:order-2 md:flex-1 md:font-normal">
+                  {song.title}
+                </span>
+                <span className="block truncate text-xs md:order-1 md:w-72 md:shrink-0 md:text-sm">
+                  {song.artist}
+                </span>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
     </GlassContainer>
   )
 }

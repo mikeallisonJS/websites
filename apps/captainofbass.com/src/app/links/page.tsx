@@ -26,114 +26,146 @@ import { GlassContainer } from '@/components/glassContainer'
 export default function Music() {
   return (
     <PageContainer>
-      <GlassContainer>
-        <div className="text-2xl">Where to find Captain</div>
+      <GlassContainer className="max-w-2xl">
+        <h1 className="mb-3 text-2xl font-semibold tracking-tight">
+          Where to find Captain
+        </h1>
         <Table className="text-left">
           <TableBody>
             <TableRow>
-              <TableCell>
-                <Link href="/epk">
-                  <FontAwesomeIcon icon={faNewspaper} /> Electronic Press Kit
-                  (EPK)
+              <TableCell className="p-0">
+                <Link className="row-link" href="/epk">
+                  <FontAwesomeIcon fixedWidth icon={faNewspaper} /> Electronic
+                  Press Kit (EPK)
                 </Link>
               </TableCell>
             </TableRow>
             <TableRow>
-              <TableCell>
-                <Link href="/donate">
-                  <FontAwesomeIcon icon={faMoneyBill1} /> Donate (EPK)
+              <TableCell className="p-0">
+                <Link className="row-link" href="/donate">
+                  <FontAwesomeIcon fixedWidth icon={faMoneyBill1} /> Donate
                 </Link>
               </TableCell>
             </TableRow>
             <TableRow>
-              <TableCell>
+              <TableCell className="p-0">
                 <Link
+                  className="row-link"
                   href="https://open.spotify.com/artist/4XHSbdpOsFpEWPOdj9nxfH"
                   target="_blank"
                 >
-                  <FontAwesomeIcon icon={faSpotify} /> Spotify
+                  <FontAwesomeIcon fixedWidth icon={faSpotify} /> Spotify
                 </Link>
               </TableCell>
             </TableRow>
             <TableRow>
-              <TableCell>
+              <TableCell className="p-0">
                 <Link
+                  className="row-link"
                   href="https://soundcloud.com/captainofbass"
                   target="_blank"
                 >
-                  <FontAwesomeIcon icon={faSoundcloud} /> SoundCloud
+                  <FontAwesomeIcon fixedWidth icon={faSoundcloud} /> SoundCloud
                 </Link>
               </TableCell>
             </TableRow>
             <TableRow>
-              <TableCell>
-                <Link href="https://mixcloud.com/captainofbass" target="_blank">
-                  <FontAwesomeIcon icon={faMixcloud} /> MixCloud
-                </Link>
-              </TableCell>
-            </TableRow>
-            <TableRow>
-              <TableCell>
-                <Link href="https://mixcloud.com/mikeallison" target="_blank">
-                  <FontAwesomeIcon icon={faMixcloud} /> MixCloud (pre Captain)
-                </Link>
-              </TableCell>
-            </TableRow>
-            <TableRow>
-              <TableCell>
-                <Link href="https://audius.co/captainofbass" target="_blank">
-                  <FontAwesomeIcon icon={faBitcoin} /> Audius
-                </Link>
-              </TableCell>
-            </TableRow>
-            <TableRow>
-              <TableCell>
+              <TableCell className="p-0">
                 <Link
+                  className="row-link"
+                  href="https://mixcloud.com/captainofbass"
+                  target="_blank"
+                >
+                  <FontAwesomeIcon fixedWidth icon={faMixcloud} /> MixCloud
+                </Link>
+              </TableCell>
+            </TableRow>
+            <TableRow>
+              <TableCell className="p-0">
+                <Link
+                  className="row-link"
+                  href="https://mixcloud.com/mikeallison"
+                  target="_blank"
+                >
+                  <FontAwesomeIcon fixedWidth icon={faMixcloud} /> MixCloud (pre
+                  Captain)
+                </Link>
+              </TableCell>
+            </TableRow>
+            <TableRow>
+              <TableCell className="p-0">
+                <Link
+                  className="row-link"
+                  href="https://audius.co/captainofbass"
+                  target="_blank"
+                >
+                  <FontAwesomeIcon fixedWidth icon={faBitcoin} /> Audius
+                </Link>
+              </TableCell>
+            </TableRow>
+            <TableRow>
+              <TableCell className="p-0">
+                <Link
+                  className="row-link"
                   href="https://instagram.com/captainofbass"
                   target="_blank"
                 >
-                  <FontAwesomeIcon icon={faInstagram} /> Instagram
+                  <FontAwesomeIcon fixedWidth icon={faInstagram} /> Instagram
                 </Link>
               </TableCell>
             </TableRow>
             <TableRow>
-              <TableCell>
+              <TableCell className="p-0">
                 <Link
+                  className="row-link"
                   href="https://youtube.com/c/captainofbass"
                   target="_blank"
                 >
-                  <FontAwesomeIcon icon={faYoutube} /> Youtube
+                  <FontAwesomeIcon fixedWidth icon={faYoutube} /> YouTube
                 </Link>
               </TableCell>
             </TableRow>
             <TableRow>
-              <TableCell>
-                <Link href="https://facebook.com/captainofbass" target="_blank">
-                  <FontAwesomeIcon icon={faFacebook} /> Facebook
-                </Link>
-              </TableCell>
-            </TableRow>
-            <TableRow>
-              <TableCell>
-                <Link href="https://x.com/captainofbass" target="_blank">
-                  <FontAwesomeIcon icon={faXTwitter} /> X
-                </Link>
-              </TableCell>
-            </TableRow>
-            <TableRow>
-              <TableCell>
+              <TableCell className="p-0">
                 <Link
+                  className="row-link"
+                  href="https://facebook.com/captainofbass"
+                  target="_blank"
+                >
+                  <FontAwesomeIcon fixedWidth icon={faFacebook} /> Facebook
+                </Link>
+              </TableCell>
+            </TableRow>
+            <TableRow>
+              <TableCell className="p-0">
+                <Link
+                  className="row-link"
+                  href="https://x.com/captainofbass"
+                  target="_blank"
+                >
+                  <FontAwesomeIcon fixedWidth icon={faXTwitter} /> X
+                </Link>
+              </TableCell>
+            </TableRow>
+            <TableRow>
+              <TableCell className="p-0">
+                <Link
+                  className="row-link"
                   href="https://www.linkedin.com/in/captainofbass"
                   target="_blank"
                 >
-                  <FontAwesomeIcon icon={faLinkedin} /> LinkedIn
+                  <FontAwesomeIcon fixedWidth icon={faLinkedin} /> LinkedIn
                 </Link>
               </TableCell>
             </TableRow>
             <TableRow>
-              <TableCell>
-                <Link href="mailto:mike@captainofbass.com" target="_blank">
-                  <FontAwesomeIcon icon={faEnvelope} /> Email
+              <TableCell className="p-0">
+                <Link
+                  className="row-link"
+                  href="mailto:mike@captainofbass.com"
+                  target="_blank"
+                >
+                  <FontAwesomeIcon fixedWidth icon={faEnvelope} /> Email
                 </Link>
               </TableCell>
             </TableRow>

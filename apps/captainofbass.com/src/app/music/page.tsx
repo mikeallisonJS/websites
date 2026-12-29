@@ -4,7 +4,7 @@ import MusicClient from './pageClient'
 
 export default function Music() {
   return (
-    <PageContainer>
+    <PageContainer className="gap-4">
       <MusicClient />
     </PageContainer>
   )

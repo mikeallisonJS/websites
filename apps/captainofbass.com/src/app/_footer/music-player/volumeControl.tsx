@@ -4,6 +4,8 @@ import { Button } from '@mikeallisonjs/ui/components/button'
 import { Slider } from '@mikeallisonjs/ui/components/slider'
 import { cn } from '@mikeallisonjs/ui/lib/utils'
 
+import { VISIBLE_RAIL } from './progress-bar'
+
 type VolumeControlProps = {
   volume: number
   className?: string
@@ -28,21 +30,27 @@ export default function VolumeControl({
     <div className={cn('flex flex-row items-center text-nowrap', className)}>
       <Button
         variant="ghost"
+        size="icon"
+        aria-label="Volume down"
+        className="size-11 md:size-9"
         onClick={() => onVolumeChange(validVolume < 10 ? 0 : validVolume - 10)}
       >
         <FontAwesomeIcon icon={faVolumeDown} size="xl" />
       </Button>
       <Slider
-        className="mx-1"
+        className={cn('mx-1', VISIBLE_RAIL)}
         value={[validVolume]}
         min={0}
         max={100}
         step={1}
-        aria-labelledby="continuous-slider"
+        aria-label="Volume"
         onValueChange={handleSliderChange}
       />
       <Button
         variant="ghost"
+        size="icon"
+        aria-label="Volume up"
+        className="size-11 md:size-9"
         onClick={() =>
           onVolumeChange(validVolume > 90 ? 100 : validVolume + 10)
         }

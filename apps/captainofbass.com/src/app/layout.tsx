@@ -1,6 +1,6 @@
 import { CSPostHogProvider } from '@mikeallisonjs/shared-react-components'
 
-import Footer from './_footer/footer'
+import Footer, { MusicProvider } from './_footer/footer'
 import Header from './_header/header'
 
 import type { ReactNode } from 'react'
@@ -13,9 +13,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <CSPostHogProvider>
       <html lang="en">
         <body>
-          <Header />
-          {children}
-          <Footer />
+          <MusicProvider>
+            <Header />
+            <main>{children}</main>
+            <Footer />
+          </MusicProvider>
         </body>
       </html>
     </CSPostHogProvider>

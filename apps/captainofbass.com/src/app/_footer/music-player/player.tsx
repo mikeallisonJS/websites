@@ -68,9 +68,8 @@ export default function Player({
   return (
     <div
       className={cn(
-        'bg-popover text-popover-foreground bottom-0 z-10 box-border flex h-[62px] w-[100vw] px-1 align-middle shadow-md ',
-        className,
-        'bg-white/60 fixed overflow-hidden'
+        'text-popover-foreground fixed inset-x-0 bottom-0 z-10 box-border flex h-[62px] overflow-hidden px-3 shadow-md md:px-4',
+        className
       )}
     >
       <audio
@@ -85,12 +84,7 @@ export default function Player({
         isOpen={showBrowserAlert}
         onClose={hideBrowserAlert}
       />
-      <div
-        className={cn(
-          'flex w-full flex-row flex-nowrap items-center justify-between',
-          className
-        )}
-      >
+      <div className="flex w-full min-w-0 flex-row flex-nowrap items-center gap-2 md:gap-3">
         <CoverArt
           src={currentTrack?.coverArt ?? defaultArt}
           className="h-[48px] w-[48px] shrink-0"
@@ -98,9 +92,10 @@ export default function Player({
         <TrackDetails
           title={currentTrack?.title ?? ''}
           artist={currentTrack?.artist ?? ''}
-          className="grow-1 m-1 shrink-0 text-left md:w-[120px]"
+          className="min-w-0 flex-1 text-left md:w-48 md:flex-none lg:w-64"
         />
         <Controls
+          className="shrink-0"
           disabled={currentTrack == null}
           currentTrackIndex={currentTrackIndex}
           onPlay={play}
@@ -114,14 +109,16 @@ export default function Player({
           currentTime={currentTime}
           onSeek={seek}
           duration={duration}
-          className="grow-6 hidden md:flex"
+          className="hidden min-w-0 flex-1 md:flex"
         />
         <VolumeControl
           volume={volume}
           onVolumeChange={setVolume}
-          className=" grow-2 hidden md:flex"
+          className="hidden w-44 shrink-0 lg:flex"
         />
         <PlaylistControl
+          className="shrink-0"
+          compact
           isPlaylistOpen={isDrawerOpen}
           onOpenDrawer={openDrawer}
           onCloseDrawer={closeDrawer}
@@ -137,28 +134,21 @@ export default function Player({
         onClose={closeDrawer}
         modal={false}
       >
-        <DrawerContent className={cn('md:mb-[62px]', className, 'bg-white/60')}>
-          <DrawerTitle>Playlist</DrawerTitle>
-          <div className="flex pt-2 md:hidden">
-            <div
-              className={cn(
-                'flex h-full w-full flex-col flex-nowrap items-stretch justify-end'
-              )}
-            >
-              <div
-                className={cn(
-                  'grow-1 flex flex-col flex-nowrap items-center justify-center',
-                  className
-                )}
-              >
+        <DrawerContent className="bg-background/95 border-black/15 backdrop-blur-xl md:bg-background/85 data-[side=bottom]:mt-0 data-[side=bottom]:max-h-[calc(100dvh-5rem)] md:mb-[62px]">
+          <DrawerTitle className="mx-auto w-full max-w-3xl px-4 pt-2 text-lg font-semibold">
+            Playlist
+          </DrawerTitle>
+          <div className="flex min-h-0 overflow-y-auto px-4 pt-2 pb-4 md:hidden">
+            <div className="flex h-full w-full flex-col flex-nowrap items-stretch justify-end gap-2">
+              <div className="flex min-w-0 flex-col flex-nowrap items-center justify-center">
                 <CoverArt
                   src={currentTrack?.coverArt ?? defaultArt}
-                  className="children h-[300px] w-[300px] shadow-md"
+                  className="size-[min(300px,34dvh)] shadow-md"
                 />
                 <TrackDetails
                   title={playlist?.[currentTrackIndex]?.title ?? ''}
                   artist={playlist?.[currentTrackIndex]?.artist ?? ''}
-                  className="mt-1 text-center"
+                  className="mt-2 w-full text-center"
                 />
               </div>
               <ProgressBar
@@ -188,7 +178,7 @@ export default function Player({
               />
             </div>
           </div>
-          <div className="hidden pt-2 md:flex">
+          <div className="mx-auto hidden w-full max-w-3xl px-2 pt-2 md:flex">
             <Playlist
               currentTrack={currentTrack}
               playlist={playlist}
