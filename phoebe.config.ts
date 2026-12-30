@@ -41,8 +41,8 @@ const config = {
     // one. Security scans every 6h instead of hourly: each scan includes an
     // agent run, and the workspace runs it for every tenant.
     //
-    // This repo also runs Renovate (renovate.json), so both can propose
-    // the same bump until one of them stops filing routine updates.
+    // Renovate is turned off here (renovate.json), so this pipeline is the
+    // repo's only dependency updater.
     dependencies: {
       pollIntervalMs: 600_000,
       kinds: {

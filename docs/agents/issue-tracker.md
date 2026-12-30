@@ -15,8 +15,9 @@ Issues and specs for this repo live as GitHub issues on
 
 Infer the repo from `git remote -v` — `gh` does this automatically when run inside a clone.
 
-Renovate opens dependency-update PRs against this repo on a schedule. Those are
-bot PRs, not feature requests; leave them out of the triage queue.
+Phoebe files dependency-update issues labelled `phoebe:dependencies` and opens
+PRs for them. Those are bot work, not feature requests; leave them out of the
+triage queue.
 
 ## Pull requests as a triage surface
 
