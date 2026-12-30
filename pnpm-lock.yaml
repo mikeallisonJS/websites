@@ -193,7 +193,7 @@ overrides:
   path-to-regexp@8.3.0: 9.0.1
   minimatch@10.1.1: 10.2.6
   js-yaml@4.1.1: 4.3.3
-  '@vercel/container>tar': 8.1.5
+  '@vercel/container>tar': 8.2.1
   cross-spawn@7.0.6: 7.1.2
 
 importers:
@@ -4607,8 +4607,8 @@ packages:
     resolution: {integrity: sha512-MFO/QzvtAOmJbkhOaCTvbGcFN9L9b+JunIsDwaKljSOdcLMea3NJ1k9Usz/rjdfSXTq4dfzfeS7W4p4YOAAHeA==}
     engines: {node: '>=18'}
 
-  tar@8.1.5:
-    resolution: {integrity: sha512-59kJNNa8gqGzB/R+qFijxZx6HY0ItDoEutkEG9BY00b4vbJ9F3QdP4jLg9LkP6sG0fPSBL9wVSCrEhFRHEbjaA==}
+  tar@8.2.1:
+    resolution: {integrity: sha512-UEFA/1FvBZJDftJjqng+aNGmjCOno9kKg2dpKeXDFwn08CwPCfkPOsVj1ChABiMDs/BMPvRMo11KAsKAxh+C5A==}
     engines: {node: '>=22'}
 
   time-span@4.0.0:
@@ -6744,7 +6744,7 @@ snapshots:
     dependencies:
       '@vercel/build-utils': 15.17.0
       smol-toml: 1.9.1
-      tar: 8.1.5
+      tar: 8.2.1
     optional: true
 
   '@vercel/detect-agent@2.0.2':
@@ -8616,7 +8616,7 @@ snapshots:
       yallist: 5.0.0
     optional: true
 
-  tar@8.1.5:
+  tar@8.2.1:
     optional: true
 
   time-span@4.0.0:
