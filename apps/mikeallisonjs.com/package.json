@@ -12,7 +12,7 @@
   "dependencies": {
     "@openrouter/ai-sdk-provider": "^3.0.0",
     "@tabler/icons-react": "^3.61.0",
-    "ai": "^7.1.20",
+    "ai": "^7.1.21",
     "babel-plugin-react-compiler": "^19.1.0-rc.1",
     "motion": "^15.0.3",
     "zod": "^4"
